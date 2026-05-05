@@ -1,0 +1,10 @@
+target/
+.git/
+../../../../../../.gitignore
+.idea/
+*.iml
+.vscode/
+../../../../../../.env.example
+*.md
+src/main/java/com/crosskey/propertymanager/docker-compose.yml
+../../../../../../Dockerfile

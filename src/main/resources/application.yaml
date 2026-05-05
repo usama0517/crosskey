@@ -1,0 +1,48 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crosskey-property-manager
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  # Mail (disabled when host is empty)
+  mail:
+    host: ${SPRING_MAIL_HOST:}
+    port: ${SPRING_MAIL_PORT:587}
+    username: ${SPRING_MAIL_USERNAME:}
+    password: ${SPRING_MAIL_PASSWORD:}
+
+  autoconfigure:
+    exclude:
+      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
+      - org.springframework.boot.autoconfigure.mail.MailSenderValidatorAutoConfiguration
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000
+  verification:
+    code-expiration-minutes: 5
+    email-link-expiration-hours: 24
+    demo-user-email: ${APP_DEMO_USER_EMAIL:demo@akeray.com}
+    demo-user-password: ${APP_DEMO_USER_PASSWORD:demo123}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+
+logging:
+  level:
+    com.crosskey: INFO
+    org.springframework.security: WARN

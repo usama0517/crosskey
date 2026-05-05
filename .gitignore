@@ -1,0 +1,38 @@
+# Environment files (CONTAINS SECRETS!)
+src/main/java/com/crosskey/propertymanager/.env
+.env.local
+.env.*.local
+application-local.yml
+
+# Build output
+target/
+*.jar
+!gradle-wrapper.jar
+
+# IDE files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.project
+.classpath
+
+# OS files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+logs/
+
+# Temp
+tmp/
+temp/
