@@ -1,4 +1,4 @@
-package com.crosskey.propertymanager.modules.tenant.entity;
+package com.crosskey.propertymanager.modules.staff.entity;
 
 
 

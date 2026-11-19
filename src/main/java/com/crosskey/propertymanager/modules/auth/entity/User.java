@@ -30,8 +30,19 @@ public class User {
     @Column(unique = true)
     private String phone;
 
-    @Column(name = "password_hash", nullable = false)
-    private String passwordHash;
+    @Column(name = "password_hash")
+    private String passwordHash;   // nullable — Google users have no local password
+
+    // Add these 3 fields:
+    @Column(name = "google_id", unique = true)
+    private String googleId;
+
+    @Column(name = "auth_provider", length = 20)
+    @Builder.Default
+    private String authProvider = "LOCAL";   // "LOCAL" | "GOOGLE"
+
+    @Column(name = "profile_picture_url", length = 512)
+    private String profilePictureUrl;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)

@@ -4,6 +4,8 @@ package com.crosskey.propertymanager.modules.payment.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -29,10 +31,10 @@ public class Payment {
     private LocalDate dueDate;
 
     @Column(name = "amount_due", nullable = false)
-    private Double amountDue;
+    private BigDecimal amountDue;
 
     @Column(name = "amount_paid")
-    private Double amountPaid;
+    private BigDecimal amountPaid;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -77,4 +79,7 @@ public class Payment {
     public enum PaymentStatus {
         PENDING, VERIFIED, REJECTED, OVERDUE
     }
+    @Version
+    @Column(name = "version", nullable = false)
+    private Long version = 0L;
 }

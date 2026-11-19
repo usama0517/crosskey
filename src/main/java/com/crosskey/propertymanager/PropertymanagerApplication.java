@@ -2,8 +2,10 @@ package com.crosskey.propertymanager;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 @SpringBootApplication
+@EnableScheduling
 public class PropertymanagerApplication {
 
 	public static void main(String[] args) {

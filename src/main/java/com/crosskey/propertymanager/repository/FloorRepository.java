@@ -10,4 +10,5 @@ import java.util.UUID;
 public interface FloorRepository extends JpaRepository<Floor, UUID> {
     List<Floor> findByMallIdOrderByOrderIndex(UUID mallId);
     long countByMallId(UUID mallId);
+    List<Floor> findByMallId(UUID mallId);
 }

@@ -54,6 +54,18 @@ public class JwtTokenProvider {
                 .signWith(key)
                 .compact();
     }
+    public String generateRegistrationToken(String email) {
+        Date now = new Date();
+        Date expiry = new Date(now.getTime() + 10 * 60 * 1000);   // 10 min
+        return Jwts.builder()
+                .subject(UUID.randomUUID().toString())
+                .claim("email", email)
+                .claim("role", "PENDING_GOOGLE_REGISTRATION")
+                .issuedAt(now)
+                .expiration(expiry)
+                .signWith(key)
+                .compact();
+    }
 
     public boolean validateToken(String token) {
         try {
@@ -65,20 +77,17 @@ public class JwtTokenProvider {
     }
 
     public UUID getUserIdFromToken(String token) {
-        Claims claims = Jwts.parser()
-                .verifyWith(key)
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
-        return UUID.fromString(claims.getSubject());
+        return UUID.fromString(parseClaims(token).getSubject());
     }
 
     public String getRoleFromToken(String token) {
-        Claims claims = Jwts.parser()
+        return parseClaims(token).get("role", String.class);
+    }
+    public Claims parseClaims(String token) {
+        return Jwts.parser()
                 .verifyWith(key)
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
-        return claims.get("role", String.class);
     }
 }

@@ -14,21 +14,26 @@ spring:
   jpa:
     hibernate:
       ddl-auto: update
+    open-in-view: false
     properties:
       hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
 
-  # Mail (disabled when host is empty)
   mail:
-    host: ${SPRING_MAIL_HOST:}
-    port: ${SPRING_MAIL_PORT:587}
-    username: ${SPRING_MAIL_USERNAME:}
-    password: ${SPRING_MAIL_PASSWORD:}
-
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.mail.MailSenderAutoConfiguration
-      - org.springframework.boot.autoconfigure.mail.MailSenderValidatorAutoConfiguration
+      host: smtp.gmail.com
+      port: 465
+      username: Crosskeymanager@gmail.com
+      password: ndfeigbevtrdewtn
+      properties:
+        mail:
+          smtp:
+            auth: true
+            ssl:
+              enable: true
+              trust: smtp.gmail.com
+            connectiontimeout: 10000
+            timeout: 10000
+            writetimeout: 10000
 
 app:
   jwt:
@@ -40,9 +45,19 @@ app:
     email-link-expiration-hours: 24
     demo-user-email: ${APP_DEMO_USER_EMAIL:demo@akeray.com}
     demo-user-password: ${APP_DEMO_USER_PASSWORD:demo123}
+  email:
+    method: ${APP_EMAIL_METHOD:smtp}
+    http-api-key: ${APP_EMAIL_HTTP_API_KEY:}
+    http-api-url: ${APP_EMAIL_HTTP_API_URL:}
+    from-address: ${APP_EMAIL_FROM_ADDRESS:Crosskey <onboarding@resend.dev>}
   base-url: ${APP_BASE_URL:http://localhost:8080}
+  google:
+    client-id: ${GOOGLE_CLIENT_ID:}
+    client-secret: ${GOOGLE_CLIENT_SECRET:}
+    redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:3000/oauth2/callback/google}
 
 logging:
   level:
     com.crosskey: INFO
     org.springframework.security: WARN
+

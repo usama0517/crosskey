@@ -27,13 +27,13 @@ public class Room {
     @Column(name = "room_number", nullable = false)
     private String roomNumber;
 
-    @Column(name = "area_sqm")
+    @Column(name = "area_sqm", nullable = false)
     private Double areaSqm;
 
-    @Column(name = "price_per_sqm")
-    private Double pricePerSqm;
+    //@Column(name = "price_per_sqm", nullable = false)
+    //private Double pricePerSqm;
 
-    @Column(name = "base_price")
+    @Column(name = "base_price", nullable = false)
     private Double basePrice;
 
     @Enumerated(EnumType.STRING)

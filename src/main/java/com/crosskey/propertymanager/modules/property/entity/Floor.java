@@ -40,6 +40,9 @@ public class Floor {
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
+    @Column(name = "price_per_sqm")
+    private Double pricePerSqm;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();

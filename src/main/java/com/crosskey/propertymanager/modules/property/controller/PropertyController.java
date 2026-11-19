@@ -1,17 +1,21 @@
 package com.crosskey.propertymanager.modules.property.controller;
 
-
-
+import com.crosskey.propertymanager.modules.auth.entity.User;
+import com.crosskey.propertymanager.modules.property.dto.*;
 import com.crosskey.propertymanager.modules.property.service.PropertyService;
+import com.crosskey.propertymanager.repository.UserRepository;
+import com.crosskey.propertymanager.shared.exception.ResourceNotFoundException;
 import com.crosskey.propertymanager.shared.util.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/malls")
@@ -19,118 +23,183 @@ import java.util.Map;
 public class PropertyController {
 
     private final PropertyService propertyService;
+    private final UserRepository userRepository;
 
-    // Mall endpoints
+    /** Resolve current user from the SecurityContext (principal = UUID set by JwtAuthenticationFilter). */
+    private User currentUser(Authentication authentication) {
+        if (authentication == null || authentication.getPrincipal() == null) {
+            throw new ResourceNotFoundException("Not authenticated");
+        }
+        UUID userId = (UUID) authentication.getPrincipal();
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    // ==================== MALLS ====================
+
     @PostMapping
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> createMall(@RequestBody Map<String, Object> request) {
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<MallResponse>> createMall(
+            Authentication authentication,
+            @Valid @RequestBody MallRequest request) {
+        User user = currentUser(authentication);
+        MallResponse response = propertyService.createMall(user.getId(), request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Mall creation endpoint ready - implement service layer"));
+                .body(ApiResponse.success("Mall created successfully", response));
     }
 
     @GetMapping
-    public ResponseEntity<ApiResponse<List<String>>> getUserMalls() {
-        return ResponseEntity.ok(ApiResponse.success("List malls endpoint ready - implement service layer", List.of()));
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<List<MallResponse>>> getUserMalls(Authentication authentication) {
+        User user = currentUser(authentication);
+        List<MallResponse> malls = propertyService.getUserMalls(user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Malls retrieved", malls));
     }
 
     @GetMapping("/{mallId}")
-    public ResponseEntity<ApiResponse<String>> getMall(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("Get mall endpoint ready - ID: " + mallId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<MallResponse>> getMall(
+            Authentication authentication,
+            @PathVariable UUID mallId) {
+        User user = currentUser(authentication);
+        MallResponse response = propertyService.getMall(mallId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Mall retrieved", response));
     }
 
     @PutMapping("/{mallId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> updateMall(
-            @PathVariable String mallId,
-            @RequestBody Map<String, Object> request) {
-        return ResponseEntity.ok(ApiResponse.success("Mall update endpoint ready - ID: " + mallId));
+    @PreAuthorize("@mallSecurity.isOwner(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<MallResponse>> updateMall(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @Valid @RequestBody MallRequest request) {
+        User user = currentUser(authentication);
+        MallResponse response = propertyService.updateMall(mallId, request, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Mall updated", response));
     }
 
     @DeleteMapping("/{mallId}")
-    @PreAuthorize("hasRole('OWNER')")
-    public ResponseEntity<ApiResponse<String>> deleteMall(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("Mall deletion endpoint ready - ID: " + mallId));
+    @PreAuthorize("@mallSecurity.isOwner(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<Void>> deleteMall(
+            Authentication authentication,
+            @PathVariable UUID mallId) {
+        User user = currentUser(authentication);
+        propertyService.deleteMall(mallId, user.getId());
+        return ResponseEntity.ok(ApiResponse.success("Mall deleted"));
     }
 
-    // Floor endpoints
+    // ==================== FLOORS ====================
+
     @PostMapping("/{mallId}/floors")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> createFloor(
-            @PathVariable String mallId,
-            @RequestBody Map<String, Object> request) {
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<FloorResponse>> createFloor(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @Valid @RequestBody FloorRequest request) {
+        User user = currentUser(authentication);
+        FloorResponse response = propertyService.createFloor(mallId, request, user.getId(), user.getRole().name());
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Floor creation endpoint ready for mall: " + mallId));
+                .body(ApiResponse.success("Floor created", response));
     }
 
     @GetMapping("/{mallId}/floors")
-    public ResponseEntity<ApiResponse<String>> getFloors(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("List floors endpoint ready for mall: " + mallId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<List<FloorResponse>>> getFloors(
+            Authentication authentication,
+            @PathVariable UUID mallId) {
+        User user = currentUser(authentication);
+        List<FloorResponse> floors = propertyService.getFloors(mallId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Floors retrieved", floors));
     }
 
     @PutMapping("/{mallId}/floors/{floorId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> updateFloor(
-            @PathVariable String mallId,
-            @PathVariable String floorId,
-            @RequestBody Map<String, Object> request) {
-        return ResponseEntity.ok(ApiResponse.success("Floor update endpoint ready - ID: " + floorId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<FloorResponse>> updateFloor(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @PathVariable UUID floorId,
+            @Valid @RequestBody FloorRequest request) {
+        User user = currentUser(authentication);
+        FloorResponse response = propertyService.updateFloor(mallId, floorId, request, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Floor updated", response));
     }
 
     @DeleteMapping("/{mallId}/floors/{floorId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> deleteFloor(
-            @PathVariable String mallId,
-            @PathVariable String floorId) {
-        return ResponseEntity.ok(ApiResponse.success("Floor deletion endpoint ready - ID: " + floorId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<Void>> deleteFloor(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @PathVariable UUID floorId) {
+        User user = currentUser(authentication);
+        propertyService.deleteFloor(mallId, floorId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Floor deleted"));
     }
 
-    // Room endpoints
+    // ==================== ROOMS ====================
+
     @PostMapping("/{mallId}/floors/{floorId}/rooms")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> createRoom(
-            @PathVariable String mallId,
-            @PathVariable String floorId,
-            @RequestBody Map<String, Object> request) {
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<RoomResponse>> createRoom(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @PathVariable UUID floorId,
+            @Valid @RequestBody RoomRequest request) {
+        User user = currentUser(authentication);
+        RoomResponse response = propertyService.createRoom(mallId, floorId, request, user.getId(), user.getRole().name());
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Room creation endpoint ready for floor: " + floorId));
+                .body(ApiResponse.success("Room created", response));
     }
 
     @GetMapping("/{mallId}/rooms")
-    public ResponseEntity<ApiResponse<String>> getRooms(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("List rooms endpoint ready for mall: " + mallId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<List<RoomResponse>>> getRoomsByMall(
+            Authentication authentication,
+            @PathVariable UUID mallId) {
+        User user = currentUser(authentication);
+        List<RoomResponse> rooms = propertyService.getRoomsByMall(mallId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Rooms retrieved", rooms));
     }
 
     @GetMapping("/{mallId}/rooms/{roomId}")
-    public ResponseEntity<ApiResponse<String>> getRoom(
-            @PathVariable String mallId,
-            @PathVariable String roomId) {
-        return ResponseEntity.ok(ApiResponse.success("Get room endpoint ready - ID: " + roomId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<RoomResponse>> getRoom(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @PathVariable UUID roomId) {
+        User user = currentUser(authentication);
+        RoomResponse response = propertyService.getRoom(mallId, roomId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Room retrieved", response));
     }
 
     @PutMapping("/{mallId}/rooms/{roomId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> updateRoom(
-            @PathVariable String mallId,
-            @PathVariable String roomId,
-            @RequestBody Map<String, Object> request) {
-        return ResponseEntity.ok(ApiResponse.success("Room update endpoint ready - ID: " + roomId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<RoomResponse>> updateRoom(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @PathVariable UUID roomId,
+            @Valid @RequestBody RoomRequest request) {
+        User user = currentUser(authentication);
+        RoomResponse response = propertyService.updateRoom(mallId, roomId, request, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Room updated", response));
     }
 
     @DeleteMapping("/{mallId}/rooms/{roomId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> deleteRoom(
-            @PathVariable String mallId,
-            @PathVariable String roomId) {
-        return ResponseEntity.ok(ApiResponse.success("Room deletion endpoint ready - ID: " + roomId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<Void>> deleteRoom(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @PathVariable UUID roomId) {
+        User user = currentUser(authentication);
+        propertyService.deleteRoom(mallId, roomId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Room deleted"));
     }
 
-    // Financial Reports
     @GetMapping("/{mallId}/reports")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> getFinancialReport(
-            @PathVariable String mallId,
-            @RequestParam(required = false) String startDate,
-            @RequestParam(required = false) String endDate) {
-        return ResponseEntity.ok(ApiResponse.success("Financial report endpoint ready for mall: " + mallId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<Object>> getFinancialReport(
+            Authentication authentication,
+            @PathVariable UUID mallId) {
+        User user = currentUser(authentication);
+        Object report = propertyService.getFinancialReport(mallId, user.getId(), user.getRole().name());
+        return ResponseEntity.ok(ApiResponse.success("Report retrieved", report));
     }
 }

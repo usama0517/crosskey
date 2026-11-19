@@ -1,7 +1,6 @@
 package com.crosskey.propertymanager.repository;
 
-
-import com.crosskey.propertymanager.modules.tenant.entity.MallAssignment;
+import com.crosskey.propertymanager.modules.staff.entity.MallAssignment;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 import java.util.Optional;

@@ -38,7 +38,15 @@ public class SecurityConfig {
                         .requestMatchers("/api/auth/verify-phone").permitAll()
                         .requestMatchers("/api/auth/refresh-token").permitAll()
                         .requestMatchers("/api/auth/demo-login").permitAll()
+                        .requestMatchers("/api/auth/forgot-password").permitAll()   // ← NEW
+                        .requestMatchers("/api/auth/reset-password").permitAll()
+                        .requestMatchers("/api/auth/oauth/google").permitAll()
+                        .requestMatchers("/api/auth/oauth/google/complete").permitAll()
                         // Everything else requires authentication
+                        // ─── Swagger / OpenAPI (public for spec export & dev) ───
+                        .requestMatchers("/v3/api-docs/**").permitAll()
+                        .requestMatchers("/swagger-ui/**").permitAll()
+                        .requestMatchers("/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);

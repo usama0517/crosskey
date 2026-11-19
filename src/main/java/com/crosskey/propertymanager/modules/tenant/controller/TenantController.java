@@ -1,16 +1,19 @@
 package com.crosskey.propertymanager.modules.tenant.controller;
 
-
-
+import com.crosskey.propertymanager.modules.tenant.dto.*;
 import com.crosskey.propertymanager.modules.tenant.service.TenantService;
+import com.crosskey.propertymanager.shared.security.JwtTokenProvider;
 import com.crosskey.propertymanager.shared.util.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api")
@@ -18,56 +21,84 @@ import java.util.Map;
 public class TenantController {
 
     private final TenantService tenantService;
+    private final JwtTokenProvider tokenProvider;
 
-    // Tenant search
+    private UUID currentUserId(Authentication auth) {
+        return (UUID) auth.getPrincipal();
+    }
+
+    // ─────────────── FR-009 — Search tenants ───────────────
     @GetMapping("/malls/{mallId}/tenants/search")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> searchTenants(
-            @PathVariable String mallId,
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<SearchTenantResponse>> searchTenants(
+            @PathVariable UUID mallId,
             @RequestParam(required = false) String phone,
             @RequestParam(required = false) String name) {
-        return ResponseEntity.ok(ApiResponse.success("Tenant search endpoint ready for mall: " + mallId));
+        SearchTenantResponse result = tenantService.searchTenants(phone, name);
+        return ResponseEntity.ok(ApiResponse.success("Tenants found", result));
     }
 
-    // Link tenant to room
+    // ─────────────── FR-010 — Link tenant to room ───────────────
     @PostMapping("/malls/{mallId}/tenants/link")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> linkTenant(
-            @PathVariable String mallId,
-            @RequestBody Map<String, Object> request) {
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<LeaseResponse>> linkTenant(
+            @PathVariable UUID mallId,
+            @Valid @RequestBody LinkTenantRequest request) {
+        LeaseResponse lease = tenantService.linkTenantToRoom(mallId, request);
         return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Tenant linking endpoint ready for mall: " + mallId));
+                .body(ApiResponse.success("Tenant linked successfully", lease));
     }
 
-    // List tenants for a mall
-    @GetMapping("/malls/{mallId}/tenants")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> listTenants(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("List tenants endpoint ready for mall: " + mallId));
+    // ─────────────── FR-011 — Leases for a mall ───────────────
+    @GetMapping("/malls/{mallId}/leases")
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<List<LeaseResponse>>> listLeases(
+            @PathVariable UUID mallId,
+            @RequestParam(defaultValue = "false") boolean activeOnly) {
+        List<LeaseResponse> leases = tenantService.listLeasesForMall(mallId, activeOnly);
+        return ResponseEntity.ok(ApiResponse.success("Leases retrieved", leases));
     }
 
-    // Lease management
-    @GetMapping("/leases")
-    public ResponseEntity<ApiResponse<String>> getUserLeases() {
-        return ResponseEntity.ok(ApiResponse.success("User leases endpoint ready"));
+    @GetMapping("/malls/{mallId}/leases/{leaseId}")
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<LeaseResponse>> getLease(
+            @PathVariable UUID mallId,
+            @PathVariable UUID leaseId) {
+        LeaseResponse lease = tenantService.getLease(leaseId);
+        return ResponseEntity.ok(ApiResponse.success("Lease retrieved", lease));
     }
 
-    @GetMapping("/leases/{leaseId}")
-    public ResponseEntity<ApiResponse<String>> getLease(@PathVariable String leaseId) {
-        return ResponseEntity.ok(ApiResponse.success("Get lease endpoint ready - ID: " + leaseId));
+    @PutMapping("/malls/{mallId}/leases/{leaseId}")
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<LeaseResponse>> updateLease(
+            @PathVariable UUID mallId,
+            @PathVariable UUID leaseId,
+            @Valid @RequestBody UpdateLeaseRequest request) {
+        LeaseResponse lease = tenantService.updateLease(leaseId, request);
+        return ResponseEntity.ok(ApiResponse.success("Lease updated", lease));
     }
 
-    @PutMapping("/leases/{leaseId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> updateLease(
-            @PathVariable String leaseId,
-            @RequestBody Map<String, Object> request) {
-        return ResponseEntity.ok(ApiResponse.success("Lease update endpoint ready - ID: " + leaseId));
+    @PostMapping("/malls/{mallId}/leases/{leaseId}/terminate")
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<LeaseResponse>> terminateLease(
+            @PathVariable UUID mallId,
+            @PathVariable UUID leaseId) {
+        LeaseResponse lease = tenantService.terminateLease(leaseId);
+        return ResponseEntity.ok(ApiResponse.success("Lease terminated", lease));
     }
 
-    @PostMapping("/leases/{leaseId}/terminate")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> terminateLease(@PathVariable String leaseId) {
-        return ResponseEntity.ok(ApiResponse.success("Lease termination endpoint ready - ID: " + leaseId));
+    // ─────────────── Tenant's own lease ───────────────
+    @GetMapping("/tenants/me/lease")
+    @PreAuthorize("hasRole('TENANT')")
+    public ResponseEntity<ApiResponse<LeaseResponse>> getMyCurrentLease(Authentication auth) {
+        LeaseResponse lease = tenantService.getMyCurrentLease(currentUserId(auth));
+        return ResponseEntity.ok(ApiResponse.success("Current lease", lease));
+    }
+
+    @GetMapping("/tenants/me/leases")
+    @PreAuthorize("hasRole('TENANT')")
+    public ResponseEntity<ApiResponse<List<LeaseResponse>>> getMyLeaseHistory(Authentication auth) {
+        List<LeaseResponse> leases = tenantService.getMyLeaseHistory(currentUserId(auth));
+        return ResponseEntity.ok(ApiResponse.success("Lease history", leases));
     }
 }

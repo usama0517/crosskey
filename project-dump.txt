@@ -1,0 +1,4782 @@
+﻿
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\compiler.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile default="true" name="Default" enabled="true" />
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="propertymanager" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="propertymanager" options="-parameters" />
+    </option>
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\dbnavigator.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="DBNavigator.Project.DatabaseFileManager">
+    <open-files />
+  </component>
+  <component name="DBNavigator.Project.Settings">
+    <connections />
+    <browser-settings>
+      <general>
+        <display-mode value="TABBED" />
+        <navigation-history-size value="100" />
+        <show-object-details value="false" />
+        <enable-sticky-paths value="true" />
+      </general>
+      <filters>
+        <object-type-filter>
+          <object-type name="SCHEMA" enabled="true" />
+          <object-type name="USER" enabled="true" />
+          <object-type name="ROLE" enabled="true" />
+          <object-type name="PRIVILEGE" enabled="true" />
+          <object-type name="CHARSET" enabled="true" />
+          <object-type name="TABLE" enabled="true" />
+          <object-type name="VIEW" enabled="true" />
+          <object-type name="MATERIALIZED_VIEW" enabled="true" />
+          <object-type name="NESTED_TABLE" enabled="true" />
+          <object-type name="COLUMN" enabled="true" />
+          <object-type name="INDEX" enabled="true" />
+          <object-type name="CONSTRAINT" enabled="true" />
+          <object-type name="DATASET_TRIGGER" enabled="true" />
+          <object-type name="DATABASE_TRIGGER" enabled="true" />
+          <object-type name="SYNONYM" enabled="true" />
+          <object-type name="SEQUENCE" enabled="true" />
+          <object-type name="PROCEDURE" enabled="true" />
+          <object-type name="FUNCTION" enabled="true" />
+          <object-type name="PACKAGE" enabled="true" />
+          <object-type name="TYPE" enabled="true" />
+          <object-type name="TYPE_ATTRIBUTE" enabled="true" />
+          <object-type name="ARGUMENT" enabled="true" />
+          <object-type name="DIMENSION" enabled="true" />
+          <object-type name="CLUSTER" enabled="true" />
+          <object-type name="DBLINK" enabled="true" />
+        </object-type-filter>
+      </filters>
+      <sorting>
+        <object-type name="COLUMN" sorting-type="NAME" />
+        <object-type name="FUNCTION" sorting-type="NAME" />
+        <object-type name="PROCEDURE" sorting-type="NAME" />
+        <object-type name="ARGUMENT" sorting-type="POSITION" />
+        <object-type name="TYPE ATTRIBUTE" sorting-type="POSITION" />
+      </sorting>
+      <default-editors>
+        <object-type name="VIEW" editor-type="SELECTION" />
+        <object-type name="PACKAGE" editor-type="SELECTION" />
+        <object-type name="TYPE" editor-type="SELECTION" />
+      </default-editors>
+    </browser-settings>
+    <navigation-settings>
+      <lookup-filters>
+        <lookup-objects>
+          <object-type name="SCHEMA" enabled="true" />
+          <object-type name="USER" enabled="false" />
+          <object-type name="ROLE" enabled="false" />
+          <object-type name="PRIVILEGE" enabled="false" />
+          <object-type name="CHARSET" enabled="false" />
+          <object-type name="TABLE" enabled="true" />
+          <object-type name="VIEW" enabled="true" />
+          <object-type name="MATERIALIZED VIEW" enabled="true" />
+          <object-type name="INDEX" enabled="true" />
+          <object-type name="CONSTRAINT" enabled="true" />
+          <object-type name="DATASET TRIGGER" enabled="true" />
+          <object-type name="DATABASE TRIGGER" enabled="true" />
+          <object-type name="SYNONYM" enabled="false" />
+          <object-type name="SEQUENCE" enabled="true" />
+          <object-type name="PROCEDURE" enabled="true" />
+          <object-type name="FUNCTION" enabled="true" />
+          <object-type name="PACKAGE" enabled="true" />
+          <object-type name="TYPE" enabled="true" />
+          <object-type name="DIMENSION" enabled="false" />
+          <object-type name="CLUSTER" enabled="false" />
+          <object-type name="DBLINK" enabled="true" />
+        </lookup-objects>
+        <force-database-load value="false" />
+        <prompt-connection-selection value="true" />
+        <prompt-schema-selection value="true" />
+      </lookup-filters>
+    </navigation-settings>
+    <dataset-grid-settings>
+      <general>
+        <enable-zooming value="true" />
+        <enable-column-tooltip value="true" />
+      </general>
+      <sorting>
+        <nulls-first value="true" />
+        <max-sorting-columns value="4" />
+      </sorting>
+      <audit-columns>
+        <column-names value="" />
+        <visible value="true" />
+        <editable value="false" />
+      </audit-columns>
+    </dataset-grid-settings>
+    <dataset-editor-settings>
+      <text-editor-popup>
+        <active value="false" />
+        <active-if-empty value="false" />
+        <data-length-threshold value="100" />
+        <popup-delay value="1000" />
+      </text-editor-popup>
+      <values-actions-popup>
+        <show-popup-button value="true" />
+        <element-count-threshold value="1000" />
+        <data-length-threshold value="250" />
+      </values-actions-popup>
+      <general>
+        <fetch-block-size value="100" />
+        <fetch-timeout value="30" />
+        <trim-whitespaces value="true" />
+        <convert-empty-strings-to-null value="true" />
+        <select-content-on-cell-edit value="true" />
+        <large-value-preview-active value="true" />
+      </general>
+      <filters>
+        <prompt-filter-dialog value="true" />
+        <default-filter-type value="BASIC" />
+      </filters>
+      <qualified-text-editor text-length-threshold="300">
+        <content-types>
+          <content-type name="Text" enabled="true" />
+          <content-type name="Properties" enabled="true" />
+          <content-type name="XML" enabled="true" />
+          <content-type name="DTD" enabled="true" />
+          <content-type name="HTML" enabled="true" />
+          <content-type name="XHTML" enabled="true" />
+          <content-type name="Java" enabled="true" />
+          <content-type name="SQL" enabled="true" />
+          <content-type name="PL/SQL" enabled="true" />
+          <content-type name="JSON" enabled="true" />
+          <content-type name="JSON5" enabled="true" />
+          <content-type name="Groovy" enabled="true" />
+          <content-type name="AIDL" enabled="true" />
+          <content-type name="YAML" enabled="true" />
+          <content-type name="Manifest" enabled="true" />
+        </content-types>
+      </qualified-text-editor>
+      <record-navigation>
+        <navigation-target value="VIEWER" />
+      </record-navigation>
+    </dataset-editor-settings>
+    <code-editor-settings>
+      <general>
+        <show-object-navigation-gutter value="false" />
+        <show-spec-declaration-navigation-gutter value="true" />
+        <enable-spellchecking value="true" />
+        <enable-reference-spellchecking value="false" />
+      </general>
+      <confirmations>
+        <save-changes value="false" />
+        <revert-changes value="true" />
+        <exit-on-changes value="ASK" />
+      </confirmations>
+    </code-editor-settings>
+    <code-completion-settings>
+      <filters>
+        <basic-filter>
+          <filter-element type="RESERVED_WORD" id="keyword" selected="true" />
+          <filter-element type="RESERVED_WORD" id="function" selected="true" />
+          <filter-element type="RESERVED_WORD" id="parameter" selected="true" />
+          <filter-element type="RESERVED_WORD" id="datatype" selected="true" />
+          <filter-element type="RESERVED_WORD" id="exception" selected="true" />
+          <filter-element type="OBJECT" id="schema" selected="true" />
+          <filter-element type="OBJECT" id="role" selected="true" />
+          <filter-element type="OBJECT" id="user" selected="true" />
+          <filter-element type="OBJECT" id="privilege" selected="true" />
+          <user-schema>
+            <filter-element type="OBJECT" id="table" selected="true" />
+            <filter-element type="OBJECT" id="view" selected="true" />
+            <filter-element type="OBJECT" id="materialized view" selected="true" />
+            <filter-element type="OBJECT" id="index" selected="true" />
+            <filter-element type="OBJECT" id="constraint" selected="true" />
+            <filter-element type="OBJECT" id="trigger" selected="true" />
+            <filter-element type="OBJECT" id="synonym" selected="false" />
+            <filter-element type="OBJECT" id="sequence" selected="true" />
+            <filter-element type="OBJECT" id="procedure" selected="true" />
+            <filter-element type="OBJECT" id="function" selected="true" />
+            <filter-element type="OBJECT" id="package" selected="true" />
+            <filter-element type="OBJECT" id="type" selected="true" />
+            <filter-element type="OBJECT" id="dimension" selected="true" />
+            <filter-element type="OBJECT" id="cluster" selected="true" />
+            <filter-element type="OBJECT" id="dblink" selected="true" />
+          </user-schema>
+          <public-schema>
+            <filter-element type="OBJECT" id="table" selected="false" />
+            <filter-element type="OBJECT" id="view" selected="false" />
+            <filter-element type="OBJECT" id="materialized view" selected="false" />
+            <filter-element type="OBJECT" id="index" selected="false" />
+            <filter-element type="OBJECT" id="constraint" selected="false" />
+            <filter-element type="OBJECT" id="trigger" selected="false" />
+            <filter-element type="OBJECT" id="synonym" selected="false" />
+            <filter-element type="OBJECT" id="sequence" selected="false" />
+            <filter-element type="OBJECT" id="procedure" selected="false" />
+            <filter-element type="OBJECT" id="function" selected="false" />
+            <filter-element type="OBJECT" id="package" selected="false" />
+            <filter-element type="OBJECT" id="type" selected="false" />
+            <filter-element type="OBJECT" id="dimension" selected="false" />
+            <filter-element type="OBJECT" id="cluster" selected="false" />
+            <filter-element type="OBJECT" id="dblink" selected="false" />
+          </public-schema>
+          <any-schema>
+            <filter-element type="OBJECT" id="table" selected="true" />
+            <filter-element type="OBJECT" id="view" selected="true" />
+            <filter-element type="OBJECT" id="materialized view" selected="true" />
+            <filter-element type="OBJECT" id="index" selected="true" />
+            <filter-element type="OBJECT" id="constraint" selected="true" />
+            <filter-element type="OBJECT" id="trigger" selected="true" />
+            <filter-element type="OBJECT" id="synonym" selected="true" />
+            <filter-element type="OBJECT" id="sequence" selected="true" />
+            <filter-element type="OBJECT" id="procedure" selected="true" />
+            <filter-element type="OBJECT" id="function" selected="true" />
+            <filter-element type="OBJECT" id="package" selected="true" />
+            <filter-element type="OBJECT" id="type" selected="true" />
+            <filter-element type="OBJECT" id="dimension" selected="true" />
+            <filter-element type="OBJECT" id="cluster" selected="true" />
+            <filter-element type="OBJECT" id="dblink" selected="true" />
+          </any-schema>
+        </basic-filter>
+        <extended-filter>
+          <filter-element type="RESERVED_WORD" id="keyword" selected="true" />
+          <filter-element type="RESERVED_WORD" id="function" selected="true" />
+          <filter-element type="RESERVED_WORD" id="parameter" selected="true" />
+          <filter-element type="RESERVED_WORD" id="datatype" selected="true" />
+          <filter-element type="RESERVED_WORD" id="exception" selected="true" />
+          <filter-element type="OBJECT" id="schema" selected="true" />
+          <filter-element type="OBJECT" id="user" selected="true" />
+          <filter-element type="OBJECT" id="role" selected="true" />
+          <filter-element type="OBJECT" id="privilege" selected="true" />
+          <user-schema>
+            <filter-element type="OBJECT" id="table" selected="true" />
+            <filter-element type="OBJECT" id="view" selected="true" />
+            <filter-element type="OBJECT" id="materialized view" selected="true" />
+            <filter-element type="OBJECT" id="index" selected="true" />
+            <filter-element type="OBJECT" id="constraint" selected="true" />
+            <filter-element type="OBJECT" id="trigger" selected="true" />
+            <filter-element type="OBJECT" id="synonym" selected="true" />
+            <filter-element type="OBJECT" id="sequence" selected="true" />
+            <filter-element type="OBJECT" id="procedure" selected="true" />
+            <filter-element type="OBJECT" id="function" selected="true" />
+            <filter-element type="OBJECT" id="package" selected="true" />
+            <filter-element type="OBJECT" id="type" selected="true" />
+            <filter-element type="OBJECT" id="dimension" selected="true" />
+            <filter-element type="OBJECT" id="cluster" selected="true" />
+            <filter-element type="OBJECT" id="dblink" selected="true" />
+          </user-schema>
+          <public-schema>
+            <filter-element type="OBJECT" id="table" selected="true" />
+            <filter-element type="OBJECT" id="view" selected="true" />
+            <filter-element type="OBJECT" id="materialized view" selected="true" />
+            <filter-element type="OBJECT" id="index" selected="true" />
+            <filter-element type="OBJECT" id="constraint" selected="true" />
+            <filter-element type="OBJECT" id="trigger" selected="true" />
+            <filter-element type="OBJECT" id="synonym" selected="true" />
+            <filter-element type="OBJECT" id="sequence" selected="true" />
+            <filter-element type="OBJECT" id="procedure" selected="true" />
+            <filter-element type="OBJECT" id="function" selected="true" />
+            <filter-element type="OBJECT" id="package" selected="true" />
+            <filter-element type="OBJECT" id="type" selected="true" />
+            <filter-element type="OBJECT" id="dimension" selected="true" />
+            <filter-element type="OBJECT" id="cluster" selected="true" />
+            <filter-element type="OBJECT" id="dblink" selected="true" />
+          </public-schema>
+          <any-schema>
+            <filter-element type="OBJECT" id="table" selected="true" />
+            <filter-element type="OBJECT" id="view" selected="true" />
+            <filter-element type="OBJECT" id="materialized view" selected="true" />
+            <filter-element type="OBJECT" id="index" selected="true" />
+            <filter-element type="OBJECT" id="constraint" selected="true" />
+            <filter-element type="OBJECT" id="trigger" selected="true" />
+            <filter-element type="OBJECT" id="synonym" selected="true" />
+            <filter-element type="OBJECT" id="sequence" selected="true" />
+            <filter-element type="OBJECT" id="procedure" selected="true" />
+            <filter-element type="OBJECT" id="function" selected="true" />
+            <filter-element type="OBJECT" id="package" selected="true" />
+            <filter-element type="OBJECT" id="type" selected="true" />
+            <filter-element type="OBJECT" id="dimension" selected="true" />
+            <filter-element type="OBJECT" id="cluster" selected="true" />
+            <filter-element type="OBJECT" id="dblink" selected="true" />
+          </any-schema>
+        </extended-filter>
+      </filters>
+      <sorting enabled="true">
+        <sorting-element type="RESERVED_WORD" id="keyword" />
+        <sorting-element type="RESERVED_WORD" id="datatype" />
+        <sorting-element type="OBJECT" id="column" />
+        <sorting-element type="OBJECT" id="table" />
+        <sorting-element type="OBJECT" id="view" />
+        <sorting-element type="OBJECT" id="materialized view" />
+        <sorting-element type="OBJECT" id="index" />
+        <sorting-element type="OBJECT" id="constraint" />
+        <sorting-element type="OBJECT" id="trigger" />
+        <sorting-element type="OBJECT" id="synonym" />
+        <sorting-element type="OBJECT" id="sequence" />
+        <sorting-element type="OBJECT" id="procedure" />
+        <sorting-element type="OBJECT" id="function" />
+        <sorting-element type="OBJECT" id="package" />
+        <sorting-element type="OBJECT" id="type" />
+        <sorting-element type="OBJECT" id="dimension" />
+        <sorting-element type="OBJECT" id="cluster" />
+        <sorting-element type="OBJECT" id="dblink" />
+        <sorting-element type="OBJECT" id="schema" />
+        <sorting-element type="OBJECT" id="role" />
+        <sorting-element type="OBJECT" id="user" />
+        <sorting-element type="RESERVED_WORD" id="function" />
+        <sorting-element type="RESERVED_WORD" id="parameter" />
+      </sorting>
+      <format>
+        <enforce-code-style-case value="true" />
+      </format>
+    </code-completion-settings>
+    <execution-engine-settings>
+      <statement-execution>
+        <fetch-block-size value="100" />
+        <execution-timeout value="20" />
+        <debug-execution-timeout value="600" />
+        <focus-result value="false" />
+        <prompt-execution value="false" />
+      </statement-execution>
+      <script-execution>
+        <command-line-interfaces />
+        <execution-timeout value="300" />
+      </script-execution>
+      <method-execution>
+        <execution-timeout value="30" />
+        <debug-execution-timeout value="600" />
+        <parameter-history-size value="10" />
+      </method-execution>
+    </execution-engine-settings>
+    <operation-settings>
+      <transactions>
+        <uncommitted-changes>
+          <on-project-close value="ASK" />
+          <on-disconnect value="ASK" />
+          <on-autocommit-toggle value="ASK" />
+        </uncommitted-changes>
+        <multiple-uncommitted-changes>
+          <on-commit value="ASK" />
+          <on-rollback value="ASK" />
+        </multiple-uncommitted-changes>
+      </transactions>
+      <session-browser>
+        <disconnect-session value="ASK" />
+        <kill-session value="ASK" />
+        <reload-on-filter-change value="false" />
+      </session-browser>
+      <compiler>
+        <compile-type value="KEEP" />
+        <compile-dependencies value="ASK" />
+        <always-show-controls value="false" />
+      </compiler>
+    </operation-settings>
+    <ddl-file-settings>
+      <extensions>
+        <mapping file-type-id="VIEW" extensions="vw" />
+        <mapping file-type-id="TRIGGER" extensions="trg" />
+        <mapping file-type-id="PROCEDURE" extensions="prc" />
+        <mapping file-type-id="FUNCTION" extensions="fnc" />
+        <mapping file-type-id="PACKAGE" extensions="pkg" />
+        <mapping file-type-id="PACKAGE_SPEC" extensions="pks" />
+        <mapping file-type-id="PACKAGE_BODY" extensions="pkb" />
+        <mapping file-type-id="TYPE" extensions="tpe" />
+        <mapping file-type-id="TYPE_SPEC" extensions="tps" />
+        <mapping file-type-id="TYPE_BODY" extensions="tpb" />
+      </extensions>
+      <general>
+        <lookup-ddl-files value="true" />
+        <create-ddl-files value="false" />
+        <synchronize-ddl-files value="true" />
+        <use-qualified-names value="false" />
+        <make-scripts-rerunnable value="true" />
+      </general>
+    </ddl-file-settings>
+    <general-settings>
+      <regional-settings>
+        <date-format value="MEDIUM" />
+        <number-format value="UNGROUPED" />
+        <locale value="SYSTEM_DEFAULT" />
+        <use-custom-formats value="false" />
+      </regional-settings>
+      <environment>
+        <environment-types>
+          <environment-type id="development" name="Development" description="Development environment" color="-2430209/-12296320" readonly-code="false" readonly-data="false" />
+          <environment-type id="integration" name="Integration" description="Integration environment" color="-2621494/-12163514" readonly-code="true" readonly-data="false" />
+          <environment-type id="production" name="Production" description="Productive environment" color="-11574/-10271420" readonly-code="true" readonly-data="true" />
+          <environment-type id="other" name="Other" description="" color="-1576/-10724543" readonly-code="false" readonly-data="false" />
+        </environment-types>
+        <visibility-settings>
+          <connection-tabs value="true" />
+          <dialog-headers value="true" />
+          <object-editor-tabs value="true" />
+          <script-editor-tabs value="false" />
+          <execution-result-tabs value="true" />
+        </visibility-settings>
+      </environment>
+    </general-settings>
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\encodings.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Encoding">
+    <file url="file://$PROJECT_DIR$/src/main/java" charset="UTF-8" />
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\jarRepositories.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="RemoteRepositoriesConfiguration">
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Central Repository" />
+      <option name="url" value="https://repo.maven.apache.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="central" />
+      <option name="name" value="Maven Central repository" />
+      <option name="url" value="https://repo1.maven.org/maven2" />
+    </remote-repository>
+    <remote-repository>
+      <option name="id" value="jboss.community" />
+      <option name="name" value="JBoss Community repository" />
+      <option name="url" value="https://repository.jboss.org/nexus/content/repositories/public/" />
+    </remote-repository>
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\misc.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ExternalStorageConfigurationManager" enabled="true" />
+  <component name="MavenProjectsManager">
+    <option name="originalFiles">
+      <list>
+        <option value="$PROJECT_DIR$/pom.xml" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectRootManager" version="2" project-jdk-name="openjdk-23" project-jdk-type="JavaSDK" />
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\uiDesigner.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="Palette2">
+    <group name="Swing">
+      <item class="com.intellij.uiDesigner.HSpacer" tooltip-text="Horizontal Spacer" icon="/com/intellij/uiDesigner/icons/hspacer.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="1" hsize-policy="6" anchor="0" fill="1" />
+      </item>
+      <item class="com.intellij.uiDesigner.VSpacer" tooltip-text="Vertical Spacer" icon="/com/intellij/uiDesigner/icons/vspacer.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="6" hsize-policy="1" anchor="0" fill="2" />
+      </item>
+      <item class="javax.swing.JPanel" icon="/com/intellij/uiDesigner/icons/panel.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="3" hsize-policy="3" anchor="0" fill="3" />
+      </item>
+      <item class="javax.swing.JScrollPane" icon="/com/intellij/uiDesigner/icons/scrollPane.svg" removable="false" auto-create-binding="false" can-attach-label="true">
+        <default-constraints vsize-policy="7" hsize-policy="7" anchor="0" fill="3" />
+      </item>
+      <item class="javax.swing.JButton" icon="/com/intellij/uiDesigner/icons/button.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="3" anchor="0" fill="1" />
+        <initial-values>
+          <property name="text" value="Button" />
+        </initial-values>
+      </item>
+      <item class="javax.swing.JRadioButton" icon="/com/intellij/uiDesigner/icons/radioButton.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="3" anchor="8" fill="0" />
+        <initial-values>
+          <property name="text" value="RadioButton" />
+        </initial-values>
+      </item>
+      <item class="javax.swing.JCheckBox" icon="/com/intellij/uiDesigner/icons/checkBox.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="3" anchor="8" fill="0" />
+        <initial-values>
+          <property name="text" value="CheckBox" />
+        </initial-values>
+      </item>
+      <item class="javax.swing.JLabel" icon="/com/intellij/uiDesigner/icons/label.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="0" anchor="8" fill="0" />
+        <initial-values>
+          <property name="text" value="Label" />
+        </initial-values>
+      </item>
+      <item class="javax.swing.JTextField" icon="/com/intellij/uiDesigner/icons/textField.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="8" fill="1">
+          <preferred-size width="150" height="-1" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JPasswordField" icon="/com/intellij/uiDesigner/icons/passwordField.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="8" fill="1">
+          <preferred-size width="150" height="-1" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JFormattedTextField" icon="/com/intellij/uiDesigner/icons/formattedTextField.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="8" fill="1">
+          <preferred-size width="150" height="-1" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JTextArea" icon="/com/intellij/uiDesigner/icons/textArea.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="6" hsize-policy="6" anchor="0" fill="3">
+          <preferred-size width="150" height="50" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JTextPane" icon="/com/intellij/uiDesigner/icons/textPane.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="6" hsize-policy="6" anchor="0" fill="3">
+          <preferred-size width="150" height="50" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JEditorPane" icon="/com/intellij/uiDesigner/icons/editorPane.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="6" hsize-policy="6" anchor="0" fill="3">
+          <preferred-size width="150" height="50" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JComboBox" icon="/com/intellij/uiDesigner/icons/comboBox.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="0" hsize-policy="2" anchor="8" fill="1" />
+      </item>
+      <item class="javax.swing.JTable" icon="/com/intellij/uiDesigner/icons/table.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="6" hsize-policy="6" anchor="0" fill="3">
+          <preferred-size width="150" height="50" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JList" icon="/com/intellij/uiDesigner/icons/list.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="6" hsize-policy="2" anchor="0" fill="3">
+          <preferred-size width="150" height="50" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JTree" icon="/com/intellij/uiDesigner/icons/tree.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="6" hsize-policy="6" anchor="0" fill="3">
+          <preferred-size width="150" height="50" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JTabbedPane" icon="/com/intellij/uiDesigner/icons/tabbedPane.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="3" hsize-policy="3" anchor="0" fill="3">
+          <preferred-size width="200" height="200" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JSplitPane" icon="/com/intellij/uiDesigner/icons/splitPane.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="3" hsize-policy="3" anchor="0" fill="3">
+          <preferred-size width="200" height="200" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JSpinner" icon="/com/intellij/uiDesigner/icons/spinner.svg" removable="false" auto-create-binding="true" can-attach-label="true">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="8" fill="1" />
+      </item>
+      <item class="javax.swing.JSlider" icon="/com/intellij/uiDesigner/icons/slider.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="8" fill="1" />
+      </item>
+      <item class="javax.swing.JSeparator" icon="/com/intellij/uiDesigner/icons/separator.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="6" hsize-policy="6" anchor="0" fill="3" />
+      </item>
+      <item class="javax.swing.JProgressBar" icon="/com/intellij/uiDesigner/icons/progressbar.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="0" fill="1" />
+      </item>
+      <item class="javax.swing.JToolBar" icon="/com/intellij/uiDesigner/icons/toolbar.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="6" anchor="0" fill="1">
+          <preferred-size width="-1" height="20" />
+        </default-constraints>
+      </item>
+      <item class="javax.swing.JToolBar$Separator" icon="/com/intellij/uiDesigner/icons/toolbarSeparator.svg" removable="false" auto-create-binding="false" can-attach-label="false">
+        <default-constraints vsize-policy="0" hsize-policy="0" anchor="0" fill="1" />
+      </item>
+      <item class="javax.swing.JScrollBar" icon="/com/intellij/uiDesigner/icons/scrollbar.svg" removable="false" auto-create-binding="true" can-attach-label="false">
+        <default-constraints vsize-policy="6" hsize-policy="0" anchor="0" fill="2" />
+      </item>
+    </group>
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\vcs.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="VcsDirectoryMappings">
+    <mapping directory="" vcs="Git" />
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.idea\workspace.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0328230c-c7ce-4b5c-83d5-db83c2606b51" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/service/EmailService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/dto/FloorRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/dto/FloorResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/dto/MallRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/dto/MallResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/dto/RoomRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/dto/RoomResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/controller/AuthController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/controller/AuthController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/dto/AuthResponse.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/dto/AuthResponse.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/dto/VerifyEmailRequest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/dto/VerifyEmailRequest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/service/AuthService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/auth/service/AuthService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/controller/PropertyController.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/controller/PropertyController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/entity/Floor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/entity/Floor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/entity/Mall.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/entity/Mall.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/entity/Room.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/entity/Room.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/service/PropertyService.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/modules/property/service/PropertyService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/FloorRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/FloorRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/LeaseRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/LeaseRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/MallAssignmentRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/MallAssignmentRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/RoomRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/crosskey/propertymanager/repository/RoomRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/application.yaml" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Kotlin Class" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="MarkdownSettingsMigration">
+    <option name="stateVersion" value="1" />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHome" value="Use Maven wrapper" />
+        <option name="useMavenConfig" value="true" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="ProjectErrors" />
+  </component>
+  <component name="ProjectId" id="3DIKYFdoIafic36jjRXUk6dVWu8" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/hp/Downloads/demo (5)/demo&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;editor.preferences.tabs&quot;
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\hp\Downloads\propertymanager\propertymanager" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="PropertymanagerApplication" type="Application" factoryName="Application" nameIsGenerated="true">
+      <option name="ALTERNATIVE_JRE_PATH" value="20" />
+      <option name="ALTERNATIVE_JRE_PATH_ENABLED" value="true" />
+      <envs>
+        <env name="SPRING_DATASOURCE_URL" value="jdbc:postgresql://localhost:5432/crosskey_db" />
+        <env name="SPRING_DATASOURCE_USERNAME" value="postgres" />
+        <env name="SPRING_DATASOURCE_PASSWORD" value="admin" />
+        <env name="APP_JWT_SECRET" value="YourSuperSecretJWTKeyThatIsAtLeast256BitsLongAndVeryRandom1234567890!" />
+        <env name="APP_JWT_ACCESS_TOKEN_EXPIRATION" value="900000" />
+        <env name="APP_JWT_REFRESH_TOKEN_EXPIRATION" value="604800000" />
+        <env name="APP_BASE_URL" value="http://localhost:8080" />
+        <env name="APP_DEMO_USER_EMAIL" value="demo@akeray.com" />
+        <env name="APP_DEMO_USER_PASSWORD" value="demo123" />
+        <env name="APP_EMAIL_METHOD" value="smtp" />
+      </envs>
+      <option name="MAIN_CLASS_NAME" value="com.crosskey.propertymanager.PropertymanagerApplication" />
+      <module name="propertymanager" />
+      <extension name="net.ashald.envfile">
+        <option name="IS_ENABLED" value="false" />
+        <option name="IS_SUBST" value="false" />
+        <option name="IS_PATH_MACRO_SUPPORTED" value="false" />
+        <option name="IS_IGNORE_MISSING_FILES" value="false" />
+        <option name="IS_ENABLE_EXPERIMENTAL_INTEGRATIONS" value="false" />
+        <ENTRIES>
+          <ENTRY IS_ENABLED="true" PARSER="runconfig" IS_EXECUTABLE="false" />
+        </ENTRIES>
+      </extension>
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+  </component>
+  <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0328230c-c7ce-4b5c-83d5-db83c2606b51" name="Changes" comment="" />
+      <created>1777964200909</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1777964200909</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="XSLT-Support.FileAssociations.UIState">
+    <expand />
+    <select />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/propertymanager$PropertymanagerApplication.ic" NAME="PropertymanagerApplication Coverage Results" MODIFIED="1777984653829" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="idea" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false">
+      <FILTER>com.crosskey.propertymanager.*</FILTER>
+    </SUITE>
+  </component>
+</project>
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\.mvn\wrapper\maven-wrapper.properties
+============================================================
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.15/apache-maven-3.9.15-bin.zip
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\controller\AuthController.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.controller;
+
+
+
+import com.crosskey.propertymanager.modules.auth.dto.*;
+import com.crosskey.propertymanager.modules.auth.service.AuthService;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth")
+@RequiredArgsConstructor
+public class AuthController {
+
+    private final AuthService authService;
+
+    @PostMapping("/register")
+    public ResponseEntity<ApiResponse<AuthResponse>> register(@Valid @RequestBody RegisterRequest request) {
+        AuthResponse authResponse = authService.register(request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Registration successful. Please verify your account.", authResponse));
+    }
+
+    @PostMapping("/login")
+    public ResponseEntity<ApiResponse<AuthResponse>> login(@Valid @RequestBody LoginRequest request) {
+        AuthResponse authResponse = authService.login(request);
+        return ResponseEntity.ok(ApiResponse.success("Login successful", authResponse));
+    }
+
+    @PostMapping("/verify-email")
+    public ResponseEntity<ApiResponse<Void>> verifyEmail(@Valid @RequestBody VerifyEmailRequest request) {
+        authService.verifyEmail(request.getEmail(), request.getCode());
+        return ResponseEntity.ok(ApiResponse.success("Email verified successfully. You can now login."));
+    }
+    @PostMapping("/verify-phone")
+    public ResponseEntity<ApiResponse<Void>> verifyPhone(@Valid @RequestBody VerifyPhoneRequest request) {
+        authService.verifyPhone(request.getPhone(), request.getCode());
+        return ResponseEntity.ok(ApiResponse.success("Phone verified successfully. You can now login."));
+    }
+
+    @PostMapping("/refresh-token")
+    public ResponseEntity<ApiResponse<AuthResponse>> refreshToken(@Valid @RequestBody TokenRefreshRequest request) {
+        AuthResponse authResponse = authService.refreshToken(request.getRefreshToken());
+        return ResponseEntity.ok(ApiResponse.success("Token refreshed", authResponse));
+    }
+
+    @PostMapping("/demo-login")
+    public ResponseEntity<ApiResponse<AuthResponse>> demoLogin() {
+        AuthResponse authResponse = authService.demoLogin();
+        return ResponseEntity.ok(ApiResponse.success("Logged into demo account", authResponse));
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\controller\SuperAdminController.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.controller;
+
+
+
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth/super-admin")
+@PreAuthorize("hasRole('SUPER_ADMIN')")
+public class SuperAdminController {
+
+    // Placeholder - will be implemented when needed
+    @GetMapping("/owners")
+    public ResponseEntity<ApiResponse<String>> listOwners() {
+        return ResponseEntity.ok(ApiResponse.success("Owners list endpoint ready", null));
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\dto\AuthResponse.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.dto;
+
+
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+@Getter
+@Setter
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class AuthResponse {
+
+    private String message;          // â† ADD THIS
+    private String accessToken;
+    private String refreshToken;
+    private String tokenType;
+    private Long expiresIn;
+    private UserDto user;
+
+    @Getter
+    @Setter
+    @Builder
+    @NoArgsConstructor
+    @AllArgsConstructor
+    public static class UserDto {
+        private String id;
+        private String email;
+        private String phone;
+        private String fullName;
+        private String role;
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\dto\LoginRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.dto;
+
+
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class LoginRequest {
+    @NotBlank
+    private String username; // email or phone
+
+    @NotBlank
+    private String password;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\dto\RegisterRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.dto;
+
+
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Data
+public class RegisterRequest {
+    @NotBlank
+    @Email
+    private String email;
+
+    @NotBlank
+    @Size(min = 8, message = "Password must be at least 8 characters")
+    private String password;
+
+    private String fullName;
+    private String phone;
+    private String role; // OWNER or TENANT
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\dto\TokenRefreshRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.dto;
+
+
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class TokenRefreshRequest {
+    @NotBlank
+    private String refreshToken;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\dto\VerifyEmailRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class VerifyEmailRequest {
+    @NotBlank
+    @Email
+    private String email;
+
+    @NotBlank
+    private String code;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\dto\VerifyPhoneRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.dto;
+
+
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class VerifyPhoneRequest {
+    @NotBlank
+    private String phone;
+
+    @NotBlank
+    private String code;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\entity\RefreshToken.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@Entity
+@Table(name = "refresh_tokens")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class RefreshToken {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    @Column(nullable = false, unique = true, length = 500)
+    private String token;
+
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
+
+    @Column(name = "expiry_date", nullable = false)
+    private Instant expiryDate;
+
+    @Column(name = "is_revoked")
+    @Builder.Default
+    private boolean isRevoked = false;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\entity\Role.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.entity;
+
+
+
+public enum Role {
+    SUPER_ADMIN,
+    OWNER,
+    MANAGER,
+    RECEPTIONIST,
+    TENANT
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\entity\User.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import org.hibernate.annotations.CreationTimestamp;
+import org.hibernate.annotations.UpdateTimestamp;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "users")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(unique = true)
+    private String email;
+
+    @Column(unique = true)
+    private String phone;
+
+    @Column(name = "password_hash", nullable = false)
+    private String passwordHash;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private Role role;
+
+    private String fullName;
+
+    @Column(name = "owner_id")
+    private UUID ownerId;
+
+    @Column(name = "verification_code")
+    private String verificationCode;
+
+    @Column(name = "verification_code_expiry")
+    private LocalDateTime verificationCodeExpiry;
+
+    @Column(name = "is_verified", nullable = false)
+    @Builder.Default
+    private boolean isVerified = false;
+
+    @Column(name = "is_active", nullable = false)
+    @Builder.Default
+    private boolean isActive = true;
+
+    @CreationTimestamp
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @UpdateTimestamp
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\service\AuthService.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.service;
+
+import com.crosskey.propertymanager.modules.auth.dto.*;
+import com.crosskey.propertymanager.modules.auth.entity.RefreshToken;
+import com.crosskey.propertymanager.modules.auth.entity.Role;
+import com.crosskey.propertymanager.modules.auth.entity.User;
+import com.crosskey.propertymanager.repository.RefreshTokenRepository;
+import com.crosskey.propertymanager.repository.UserRepository;
+import com.crosskey.propertymanager.shared.exception.BadRequestException;
+import com.crosskey.propertymanager.shared.exception.ResourceNotFoundException;
+import com.crosskey.propertymanager.shared.security.JwtTokenProvider;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Random;
+
+@Service
+@Slf4j
+public class AuthService {
+
+    private final UserRepository userRepository;
+    private final RefreshTokenRepository refreshTokenRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final JwtTokenProvider tokenProvider;
+    private final EmailService emailService;
+    private final Random random;
+
+    @Value("${app.verification.code-expiration-minutes}")
+    private int codeExpirationMinutes;
+
+    @Value("${app.verification.demo-user-email}")
+    private String demoUserEmail;
+
+    @Value("${app.verification.demo-user-password}")
+    private String demoUserPassword;
+
+    public AuthService(UserRepository userRepository,
+                       RefreshTokenRepository refreshTokenRepository,
+                       PasswordEncoder passwordEncoder,
+                       JwtTokenProvider tokenProvider,
+                       EmailService emailService,
+                       Random random) {
+        this.userRepository = userRepository;
+        this.refreshTokenRepository = refreshTokenRepository;
+        this.passwordEncoder = passwordEncoder;
+        this.tokenProvider = tokenProvider;
+        this.emailService = emailService;
+        this.random = random;
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // REGISTER â€” returns a message, NOT tokens
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Transactional
+    public AuthResponse register(RegisterRequest request) {
+        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+            throw new BadRequestException("Email already registered");
+        }
+
+        Role role = (request.getRole() != null
+                && request.getRole().equalsIgnoreCase("TENANT"))
+                ? Role.TENANT
+                : Role.OWNER;
+
+        User user = User.builder()
+                .email(request.getEmail())
+                .phone(request.getPhone())
+                .passwordHash(passwordEncoder.encode(request.getPassword()))
+                .fullName(request.getFullName())
+                .role(role)
+                .isVerified(false)
+                .build();
+
+        String code = String.format("%06d", random.nextInt(1_000_000));
+        user.setVerificationCode(code);
+        user.setVerificationCodeExpiry(LocalDateTime.now().plusMinutes(codeExpirationMinutes));
+
+        user = userRepository.save(user);   // commit code in same transaction
+
+        // Send AFTER save, synchronously here (emailService is @Async internally,
+        // so it won't block; but it will read the committed row because the
+        // @Transactional method is still open â€” the row exists).
+        if (role == Role.OWNER) {
+            emailService.sendVerificationCodeEmail(user.getEmail(), code, codeExpirationMinutes);
+        } else if (role == Role.TENANT && user.getPhone() != null) {
+            log.info("ðŸ“± Phone verification code for {}: {}", user.getPhone(), code);
+            // TODO: swap for SmsService.send(user.getPhone(), code)
+        }
+
+        // Do NOT return tokens â€” user is not verified yet.
+        return AuthResponse.builder()
+                .message("Registration successful. Check your "
+                        + (role == Role.OWNER ? "email" : "phone")
+                        + " for the verification code.")
+                .user(AuthResponse.UserDto.builder()
+                        .id(user.getId().toString())
+                        .email(user.getEmail())
+                        .phone(user.getPhone())
+                        .fullName(user.getFullName())
+                        .role(user.getRole().name())
+                        .build())
+                .build();
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // LOGIN
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    public AuthResponse login(LoginRequest request) {
+        User user = findUserByUsername(request.getUsername());
+
+        if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+            throw new BadCredentialsException("Invalid credentials");
+        }
+        if (!user.isVerified()) {
+            throw new BadRequestException("Account not verified. Please verify your email/phone.");
+        }
+        if (!user.isActive()) {
+            throw new BadRequestException("Account is suspended. Contact support.");
+        }
+
+        return generateAuthResponse(user);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // VERIFY EMAIL (code-based)
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Transactional
+    public AuthResponse verifyEmail(String email, String code) {
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BadRequestException("User not found"));
+
+        if (user.isVerified()) {
+            throw new BadRequestException("Account already verified");
+        }
+        if (user.getVerificationCode() == null || !user.getVerificationCode().equals(code)) {
+            throw new BadRequestException("Invalid verification code");
+        }
+        if (user.getVerificationCodeExpiry() == null
+                || user.getVerificationCodeExpiry().isBefore(LocalDateTime.now())) {
+            throw new BadRequestException("Verification code expired. Please request a new one.");
+        }
+
+        user.setVerified(true);
+        user.setVerificationCode(null);
+        user.setVerificationCodeExpiry(null);
+        userRepository.save(user);
+        log.info("âœ… Email verified for {}", email);
+
+        return generateAuthResponse(user);   // now safe to issue tokens
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // VERIFY PHONE (code-based)
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Transactional
+    public AuthResponse verifyPhone(String phone, String code) {
+        User user = userRepository.findByPhone(phone)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        if (user.isVerified()) {
+            throw new BadRequestException("Account already verified");
+        }
+        if (user.getVerificationCode() == null || !user.getVerificationCode().equals(code)) {
+            throw new BadRequestException("Invalid verification code");
+        }
+        if (user.getVerificationCodeExpiry() == null
+                || user.getVerificationCodeExpiry().isBefore(LocalDateTime.now())) {
+            throw new BadRequestException("Verification code expired. Please request a new one.");
+        }
+
+        user.setVerified(true);
+        user.setVerificationCode(null);
+        user.setVerificationCodeExpiry(null);
+        userRepository.save(user);
+        log.info("âœ… Phone verified for {}", phone);
+
+        return generateAuthResponse(user);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // RESEND CODE
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Transactional
+    public void resendVerification(String emailOrPhone) {
+        User user = findUserByUsername(emailOrPhone);
+        if (user.isVerified()) {
+            throw new BadRequestException("Account already verified");
+        }
+
+        String code = String.format("%06d", random.nextInt(1_000_000));
+        user.setVerificationCode(code);
+        user.setVerificationCodeExpiry(LocalDateTime.now().plusMinutes(codeExpirationMinutes));
+        userRepository.save(user);
+
+        if (user.getRole() == Role.OWNER && user.getEmail() != null) {
+            emailService.sendVerificationCodeEmail(user.getEmail(), code, codeExpirationMinutes);
+        } else if (user.getPhone() != null) {
+            log.info("ðŸ“± Resent phone code for {}: {}", user.getPhone(), code);
+        }
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // REFRESH
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Transactional
+    public AuthResponse refreshToken(String refreshToken) {
+        RefreshToken stored = refreshTokenRepository.findByToken(refreshToken)
+                .orElseThrow(() -> new BadRequestException("Invalid refresh token"));
+
+        if (stored.isRevoked()) {
+            throw new BadRequestException("Refresh token has been revoked");
+        }
+        if (stored.getExpiryDate().isBefore(Instant.now())) {
+            throw new BadRequestException("Refresh token expired");
+        }
+
+        stored.setRevoked(true);
+        refreshTokenRepository.save(stored);
+
+        User user = userRepository.findById(stored.getUserId())
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        return generateAuthResponse(user);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // DEMO
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Transactional
+    public AuthResponse demoLogin() {
+        User demo = userRepository.findByEmail(demoUserEmail)
+                .orElseGet(this::createDemoUser);
+        return generateAuthResponse(demo);
+    }
+
+    private User createDemoUser() {
+        return userRepository.save(User.builder()
+                .email(demoUserEmail)
+                .passwordHash(passwordEncoder.encode(demoUserPassword))
+                .fullName("Demo Owner")
+                .role(Role.OWNER)
+                .isVerified(true)
+                .build());
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // HELPERS
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    private User findUserByUsername(String username) {
+        if (username.contains("@")) {
+            return userRepository.findByEmail(username)
+                    .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+        }
+        return userRepository.findByPhone(username)
+                .orElseThrow(() -> new BadCredentialsException("Invalid credentials"));
+    }
+
+    private AuthResponse generateAuthResponse(User user) {
+        String accessToken = tokenProvider.generateAccessToken(
+                user.getId(),
+                user.getEmail() != null ? user.getEmail() : user.getPhone(),
+                user.getRole().name());
+
+        String refreshToken = tokenProvider.generateRefreshToken(user.getId());
+
+        refreshTokenRepository.save(RefreshToken.builder()
+                .token(refreshToken)
+                .userId(user.getId())
+                .expiryDate(Instant.now().plus(7, ChronoUnit.DAYS))
+                .isRevoked(false)               // â† check your entity field name!
+                .build());
+
+        return AuthResponse.builder()
+                .accessToken(accessToken)
+                .refreshToken(refreshToken)
+                .tokenType("Bearer")
+                .expiresIn(900000L)
+                .user(AuthResponse.UserDto.builder()
+                        .id(user.getId().toString())
+                        .email(user.getEmail())
+                        .phone(user.getPhone())
+                        .fullName(user.getFullName())
+                        .role(user.getRole().name())
+                        .build())
+                .build();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\auth\service\EmailService.java
+============================================================
+package com.crosskey.propertymanager.modules.auth.service;
+
+import jakarta.mail.MessagingException;
+import jakarta.mail.internet.MimeMessage;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.springframework.mail.javamail.MimeMessageHelper;
+import org.springframework.scheduling.annotation.Async;
+import org.springframework.stereotype.Service;
+
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class EmailService {
+
+    private final JavaMailSender mailSender;
+
+    @Value("${spring.mail.username}")
+    private String fromAddress;
+
+    @Value("${app.base-url:http://localhost:8080}")
+    private String baseUrl;
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 1. Verification email (plain text)
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendVerificationEmail(String to, String token) {
+        String link = baseUrl + "/api/auth/verify-email?token=" + token;
+        String subject = "Verify your Crosskey account";
+        String body = """
+                Hello,
+
+                Welcome to Crosskey Property Manager!
+
+                Please verify your email address by clicking the link below:
+
+                %s
+
+                This link expires in 24 hours.
+
+                If you didn't create this account, you can safely ignore this email.
+
+                â€” The Crosskey Team
+                """.formatted(link);
+
+        sendSimpleEmail(to, subject, body);
+
+        log.info("ðŸ“§ Verification email sent to {}", to);
+        log.info("ðŸ”— Link: {}", link);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 2. Verification email (HTML â€” nicer)
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendVerificationEmailHtml(String to, String token) {
+        String link = baseUrl + "/api/auth/verify-email?token=" + token;
+        String subject = "Verify your Crosskey account";
+
+        String html = """
+                <!DOCTYPE html>
+                <html>
+                <body style="font-family:Arial,sans-serif;background:#f4f4f4;padding:20px;">
+                  <div style="max-width:600px;margin:auto;background:#fff;padding:30px;border-radius:8px;">
+                    <h2 style="color:#1a73e8;">Welcome to Crosskey ðŸ‘‹</h2>
+                    <p>Thanks for signing up. Please verify your email address:</p>
+                    <p style="text-align:center;margin:30px 0;">
+                      <a href="%s"
+                         style="background:#1a73e8;color:#fff;padding:12px 24px;
+                                text-decoration:none;border-radius:6px;font-weight:bold;">
+                        Verify Email
+                      </a>
+                    </p>
+                    <p style="color:#888;font-size:12px;">
+                      Or copy this link into your browser:<br>
+                      <a href="%s">%s</a>
+                    </p>
+                    <p style="color:#888;font-size:12px;">
+                      This link expires in 24 hours.
+                    </p>
+                  </div>
+                </body>
+                </html>
+                """.formatted(link, link, link);
+
+        sendHtmlEmail(to, subject, html);
+
+        log.info("ðŸ“§ HTML verification email sent to {}", to);
+        log.info("ðŸ”— Link: {}", link);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 3. Password reset email
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendPasswordResetEmail(String to, String token) {
+        String link = baseUrl + "/reset-password?token=" + token;
+        String subject = "Reset your Crosskey password";
+        String body = """
+                Hello,
+
+                We received a request to reset your password.
+
+                Click the link below to set a new password:
+
+                %s
+
+                This link expires in 1 hour.
+
+                If you didn't request this, you can safely ignore this email.
+
+                â€” The Crosskey Team
+                """.formatted(link);
+
+        sendSimpleEmail(to, subject, body);
+
+        log.info("ðŸ“§ Password reset email sent to {}", to);
+        log.info("ðŸ”— Link: {}", link);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 4. Payment approved notification
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendPaymentApprovedEmail(String to, String roomNumber, String amount) {
+        String subject = "Payment approved â€” Room " + roomNumber;
+        String body = """
+                Hello,
+
+                Your payment of %s for Room %s has been approved.
+
+                Thank you for staying up to date with your rent.
+
+                â€” The Crosskey Team
+                """.formatted(amount, roomNumber);
+
+        sendSimpleEmail(to, subject, body);
+
+        log.info("ðŸ“§ Payment approved email sent to {}", to);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 5. Payment rejected notification
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendPaymentRejectedEmail(String to, String roomNumber, String reason) {
+        String subject = "Payment needs attention â€” Room " + roomNumber;
+        String body = """
+                Hello,
+
+                We were unable to verify your payment for Room %s.
+
+                Reason: %s
+
+                Please re-upload a clear receipt or contact management.
+
+                â€” The Crosskey Team
+                """.formatted(roomNumber, reason);
+
+        sendSimpleEmail(to, subject, body);
+
+        log.info("ðŸ“§ Payment rejected email sent to {}", to);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 6. Rent due reminder
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendRentDueReminderEmail(String to, String roomNumber, String amount, String dueDate) {
+        String subject = "Rent due reminder â€” Room " + roomNumber;
+        String body = """
+                Hello,
+
+                This is a friendly reminder that your rent of %s for Room %s
+                is due on %s.
+
+                Please make your payment and upload the receipt through your dashboard.
+
+                â€” The Crosskey Team
+                """.formatted(amount, roomNumber, dueDate);
+
+        sendSimpleEmail(to, subject, body);
+
+        log.info("ðŸ“§ Rent due reminder sent to {}", to);
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // 7. Generic email with attachment
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    @Async
+    public void sendEmailWithAttachment(String to, String subject, String body,
+                                        String attachmentName, byte[] attachmentBytes) {
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+
+            helper.setFrom(fromAddress);
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setText(body);
+
+            helper.addAttachment(attachmentName, new ByteArrayResource(attachmentBytes));
+
+            mailSender.send(message);
+            log.info("ðŸ“§ Email with attachment '{}' sent to {}", attachmentName, to);
+
+        } catch (MessagingException e) {
+            log.error("âŒ Failed to send email with attachment to {}: {}", to, e.getMessage(), e);
+        }
+    }
+
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    // Internal helpers
+    // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+    private void sendSimpleEmail(String to, String subject, String body) {
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(fromAddress);
+            message.setTo(to);
+            message.setSubject(subject);
+            message.setText(body);
+            mailSender.send(message);
+
+        } catch (Exception e) {
+            log.error("âŒ Failed to send email to {}: {}", to, e.getMessage(), e);
+            throw new RuntimeException("Failed to send email", e);
+        }
+    }
+
+    private void sendHtmlEmail(String to, String subject, String htmlBody) {
+        try {
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, false, "UTF-8");
+
+            helper.setFrom(fromAddress);
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setText(htmlBody, true);   // true = HTML
+
+            mailSender.send(message);
+
+        } catch (MessagingException e) {
+            log.error("âŒ Failed to send HTML email to {}: {}", to, e.getMessage(), e);
+            throw new RuntimeException("Failed to send HTML email", e);
+        }
+    }
+    @Async
+    public void sendVerificationCodeEmail(String to, String code, int expiryMinutes) {
+        String subject = "Your Crosskey verification code";
+        String body = """
+            Hello,
+
+            Your verification code is:
+
+                %s
+
+            This code expires in %d minutes.
+
+            If you didn't request this, ignore this email.
+
+            â€” The Crosskey Team
+            """.formatted(code, expiryMinutes);
+
+        sendSimpleEmail(to, subject, body);
+        log.info("ðŸ“§ Verification code email sent to {}", to);
+        log.info("ðŸ”‘ Code: {}", code);
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\notification\controller\NotificationController.java
+============================================================
+package com.crosskey.propertymanager.modules.notification.controller;
+
+
+
+import com.crosskey.propertymanager.modules.notification.service.NotificationService;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class NotificationController {
+
+    private final NotificationService notificationService;
+
+    // Get user notifications
+    @GetMapping("/notifications")
+    public ResponseEntity<ApiResponse<String>> getUserNotifications() {
+        return ResponseEntity.ok(ApiResponse.success("Notifications endpoint ready"));
+    }
+
+    // Mark notification as read
+    @PutMapping("/notifications/{notificationId}/read")
+    public ResponseEntity<ApiResponse<String>> markAsRead(@PathVariable String notificationId) {
+        return ResponseEntity.ok(ApiResponse.success("Mark notification read endpoint ready - ID: " + notificationId));
+    }
+
+    // Mark all as read
+    @PutMapping("/notifications/read-all")
+    public ResponseEntity<ApiResponse<String>> markAllAsRead() {
+        return ResponseEntity.ok(ApiResponse.success("Mark all notifications read endpoint ready"));
+    }
+
+    // Create announcement
+    @PostMapping("/malls/{mallId}/announcements")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    public ResponseEntity<ApiResponse<String>> createAnnouncement(
+            @PathVariable String mallId,
+            @RequestBody Map<String, String> request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Announcement creation endpoint ready for mall: " + mallId));
+    }
+
+    // List announcements for a mall
+    @GetMapping("/malls/{mallId}/announcements")
+    public ResponseEntity<ApiResponse<String>> getAnnouncements(@PathVariable String mallId) {
+        return ResponseEntity.ok(ApiResponse.success("Announcements list endpoint ready for mall: " + mallId));
+    }
+
+    // Delete announcement
+    @DeleteMapping("/malls/{mallId}/announcements/{announcementId}")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    public ResponseEntity<ApiResponse<String>> deleteAnnouncement(
+            @PathVariable String mallId,
+            @PathVariable String announcementId) {
+        return ResponseEntity.ok(ApiResponse.success("Announcement deletion endpoint ready - ID: " + announcementId));
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\notification\entity\Announcement.java
+============================================================
+package com.crosskey.propertymanager.modules.notification.entity;
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "announcements")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Announcement {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "mall_id", nullable = false)
+    private UUID mallId;
+
+    @Column(name = "sender_id", nullable = false)
+    private UUID senderId;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Column(nullable = false, length = 2000)
+    private String body;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\notification\entity\Notification.java
+============================================================
+package com.crosskey.propertymanager.modules.notification.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "notifications")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Notification {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private NotificationType type;
+
+    @Column(nullable = false, length = 1000)
+    private String message;
+
+    @Column(name = "is_read", nullable = false)
+    @Builder.Default
+    private boolean isRead = false;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+
+    public enum NotificationType {
+        RENT_DUE_REMINDER,
+        PAYMENT_VERIFIED,
+        PAYMENT_REJECTED,
+        OVERDUE_ALERT,
+        LEAVE_NOTICE_SUBMITTED,
+        LEAVE_NOTICE_ACKNOWLEDGED,
+        ANNOUNCEMENT,
+        WELCOME
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\notification\service\NotificationService.java
+============================================================
+package com.crosskey.propertymanager.modules.notification.service;
+
+
+
+import com.crosskey.propertymanager.repository.NotificationRepository;
+import com.crosskey.propertymanager.repository.AnnouncementRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class NotificationService {
+
+    private final NotificationRepository notificationRepository;
+    private final AnnouncementRepository announcementRepository;
+
+    // Create notification (in-app) - implement in next phase
+    // Send SMS notification - implement in next phase
+    // Send email notification - implement in next phase
+    // Announcement broadcasting - implement in next phase
+    // Mark read logic - implement in next phase
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\payment\controller\PaymentController.java
+============================================================
+package com.crosskey.propertymanager.modules.payment.controller;
+
+
+
+import com.crosskey.propertymanager.modules.payment.service.PaymentService;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class PaymentController {
+
+    private final PaymentService paymentService;
+
+    // Tenant uploads receipt
+    @PostMapping("/payments/{paymentId}/upload-receipt")
+    @PreAuthorize("hasRole('TENANT')")
+    public ResponseEntity<ApiResponse<String>> uploadReceipt(
+            @PathVariable String paymentId,
+            @RequestParam("receipt") MultipartFile file,
+            @RequestParam(required = false) String reference) {
+        return ResponseEntity.ok(ApiResponse.success("Receipt upload endpoint ready for payment: " + paymentId));
+    }
+
+    // Staff verifies payment
+    @PutMapping("/payments/{paymentId}/verify")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> verifyPayment(@PathVariable String paymentId) {
+        return ResponseEntity.ok(ApiResponse.success("Payment verification endpoint ready - ID: " + paymentId));
+    }
+
+    // Staff rejects payment
+    @PutMapping("/payments/{paymentId}/reject")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> rejectPayment(
+            @PathVariable String paymentId,
+            @RequestBody Map<String, String> request) {
+        return ResponseEntity.ok(ApiResponse.success("Payment rejection endpoint ready - ID: " + paymentId));
+    }
+
+    // Payment history for tenant (own)
+    @GetMapping("/tenants/me/payments")
+    @PreAuthorize("hasRole('TENANT')")
+    public ResponseEntity<ApiResponse<String>> getTenantPayments() {
+        return ResponseEntity.ok(ApiResponse.success("Tenant payment history endpoint ready"));
+    }
+
+    // Payment history for admin (per mall)
+    @GetMapping("/malls/{mallId}/payments")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> getMallPayments(
+            @PathVariable String mallId,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) String startDate,
+            @RequestParam(required = false) String endDate) {
+        return ResponseEntity.ok(ApiResponse.success("Mall payment history endpoint ready for mall: " + mallId));
+    }
+
+    // Pending verifications for staff
+    @GetMapping("/malls/{mallId}/payments/pending")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> getPendingPayments(@PathVariable String mallId) {
+        return ResponseEntity.ok(ApiResponse.success("Pending payments endpoint ready for mall: " + mallId));
+    }
+}
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\payment\entity\Payment.java
+============================================================
+package com.crosskey.propertymanager.modules.payment.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "payments")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Payment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "lease_id", nullable = false)
+    private UUID leaseId;
+
+    @Column(name = "due_date", nullable = false)
+    private LocalDate dueDate;
+
+    @Column(name = "amount_due", nullable = false)
+    private Double amountDue;
+
+    @Column(name = "amount_paid")
+    private Double amountPaid;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private PaymentStatus status = PaymentStatus.PENDING;
+
+    @Column(name = "receipt_image_url")
+    private String receiptImageUrl;
+
+    @Column(name = "tenant_reference")
+    private String tenantReference;
+
+    @Column(name = "rejection_reason")
+    private String rejectionReason;
+
+    @Column(name = "tenant_uploaded_at")
+    private LocalDateTime tenantUploadedAt;
+
+    @Column(name = "verified_by")
+    private UUID verifiedBy;
+
+    @Column(name = "verified_at")
+    private LocalDateTime verifiedAt;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public enum PaymentStatus {
+        PENDING, VERIFIED, REJECTED, OVERDUE
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\payment\service\PaymentService.java
+============================================================
+package com.crosskey.propertymanager.modules.payment.service;
+
+
+
+import com.crosskey.propertymanager.repository.PaymentRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class PaymentService {
+
+    private final PaymentRepository paymentRepository;
+
+    // Receipt upload logic - implement in next phase
+    // Payment verification logic - implement in next phase
+    // Payment rejection logic - implement in next phase
+    // Billing schedule (cron job) - implement in next phase
+    // Overdue detection - implement in next phase
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\controller\PropertyController.java
+============================================================
+package com.crosskey.propertymanager.modules.property.controller;
+
+
+
+import com.crosskey.propertymanager.modules.property.dto.*;
+import com.crosskey.propertymanager.modules.property.service.PropertyService;
+import com.crosskey.propertymanager.shared.security.JwtTokenProvider;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/api/malls")
+@RequiredArgsConstructor
+public class PropertyController {
+
+    private final PropertyService propertyService;
+    private final JwtTokenProvider tokenProvider;
+
+    private String getRole(String authHeader) {
+        String token = authHeader.substring(7);
+        return tokenProvider.getRoleFromToken(token);
+    }
+
+    private UUID getUserId(String authHeader) {
+        String token = authHeader.substring(7);
+        return tokenProvider.getUserIdFromToken(token);
+    }
+
+    // ==================== MALLS ====================
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<MallResponse>> createMall(
+            @RequestHeader("Authorization") String auth,
+            @Valid @RequestBody MallRequest request) {
+        UUID userId = getUserId(auth);
+        MallResponse response = propertyService.createMall(userId, request);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Mall created successfully", response));
+    }
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<List<MallResponse>>> getUserMalls(
+            @RequestHeader("Authorization") String auth) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        List<MallResponse> malls = propertyService.getUserMalls(userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Malls retrieved", malls));
+    }
+
+    @GetMapping("/{mallId}")
+    public ResponseEntity<ApiResponse<MallResponse>> getMall(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        MallResponse response = propertyService.getMall(mallId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Mall retrieved", response));
+    }
+
+    @PutMapping("/{mallId}")
+    public ResponseEntity<ApiResponse<MallResponse>> updateMall(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @Valid @RequestBody MallRequest request) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        MallResponse response = propertyService.updateMall(mallId, request, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Mall updated", response));
+    }
+
+    @DeleteMapping("/{mallId}")
+    public ResponseEntity<ApiResponse<Void>> deleteMall(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId) {
+        UUID userId = getUserId(auth);
+        propertyService.deleteMall(mallId, userId);
+        return ResponseEntity.ok(ApiResponse.success("Mall deleted"));
+    }
+
+    // ==================== FLOORS ====================
+
+    @PostMapping("/{mallId}/floors")
+    public ResponseEntity<ApiResponse<FloorResponse>> createFloor(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @Valid @RequestBody FloorRequest request) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        FloorResponse response = propertyService.createFloor(mallId, request, userId, role);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Floor created", response));
+    }
+
+    @GetMapping("/{mallId}/floors")
+    public ResponseEntity<ApiResponse<List<FloorResponse>>> getFloors(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        List<FloorResponse> floors = propertyService.getFloors(mallId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Floors retrieved", floors));
+    }
+
+    @PutMapping("/{mallId}/floors/{floorId}")
+    public ResponseEntity<ApiResponse<FloorResponse>> updateFloor(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @PathVariable UUID floorId,
+            @Valid @RequestBody FloorRequest request) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        FloorResponse response = propertyService.updateFloor(mallId, floorId, request, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Floor updated", response));
+    }
+
+    @DeleteMapping("/{mallId}/floors/{floorId}")
+    public ResponseEntity<ApiResponse<Void>> deleteFloor(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @PathVariable UUID floorId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        propertyService.deleteFloor(mallId, floorId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Floor deleted"));
+    }
+
+    // ==================== ROOMS ====================
+
+    @PostMapping("/{mallId}/floors/{floorId}/rooms")
+    public ResponseEntity<ApiResponse<RoomResponse>> createRoom(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @PathVariable UUID floorId,
+            @Valid @RequestBody RoomRequest request) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        RoomResponse response = propertyService.createRoom(mallId, floorId, request, userId, role);
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Room created", response));
+    }
+
+    @GetMapping("/{mallId}/rooms")
+    public ResponseEntity<ApiResponse<List<RoomResponse>>> getRoomsByMall(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        List<RoomResponse> rooms = propertyService.getRoomsByMall(mallId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Rooms retrieved", rooms));
+    }
+
+    @GetMapping("/{mallId}/rooms/{roomId}")
+    public ResponseEntity<ApiResponse<RoomResponse>> getRoom(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @PathVariable UUID roomId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        RoomResponse response = propertyService.getRoom(mallId, roomId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Room retrieved", response));
+    }
+
+    @PutMapping("/{mallId}/rooms/{roomId}")
+    public ResponseEntity<ApiResponse<RoomResponse>> updateRoom(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @PathVariable UUID roomId,
+            @Valid @RequestBody RoomRequest request) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        RoomResponse response = propertyService.updateRoom(mallId, roomId, request, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Room updated", response));
+    }
+
+    @DeleteMapping("/{mallId}/rooms/{roomId}")
+    public ResponseEntity<ApiResponse<Void>> deleteRoom(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId,
+            @PathVariable UUID roomId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        propertyService.deleteRoom(mallId, roomId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Room deleted"));
+    }
+
+    @GetMapping("/{mallId}/reports")
+    public ResponseEntity<ApiResponse<Object>> getFinancialReport(
+            @RequestHeader("Authorization") String auth,
+            @PathVariable UUID mallId) {
+        UUID userId = getUserId(auth);
+        String role = getRole(auth);
+        Object report = propertyService.getFinancialReport(mallId, userId, role);
+        return ResponseEntity.ok(ApiResponse.success("Report retrieved", report));
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\dto\FloorRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.property.dto;
+
+
+
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class FloorRequest {
+    @NotBlank(message = "Floor name is required")
+    private String name;
+
+    private int orderIndex;
+    private Double pricePerSqm;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\dto\FloorResponse.java
+============================================================
+package com.crosskey.propertymanager.modules.property.dto;
+
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class FloorResponse {
+    private UUID id;
+    private String name;
+    private int orderIndex;
+    private int totalRooms;
+    private int occupiedRooms;
+    private LocalDateTime createdAt;
+    private List<RoomResponse> rooms;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\dto\MallRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.property.dto;
+
+
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import lombok.Data;
+
+@Data
+public class MallRequest {
+    @NotBlank(message = "Mall name is required")
+    private String name;
+
+    @NotBlank(message = "Address is required")
+    private String address;
+
+    private Double longitude;
+    private Double latitude;
+    private Double defaultPricePerSqm;
+
+    @Min(value = 0, message = "Number of floors cannot be negative")
+    private Integer numberOfFloors;  // Optional - auto-creates floors if provided
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\dto\MallResponse.java
+============================================================
+package com.crosskey.propertymanager.modules.property.dto;
+
+
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class MallResponse {
+    private UUID id;
+    private String name;
+    private String address;
+    private Double longitude;
+    private Double latitude;
+    private int totalFloors;
+    private int totalRooms;
+    private int occupiedRooms;
+    private int vacantRooms;
+    private LocalDateTime createdAt;
+    private List<FloorResponse> floors;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\dto\RoomRequest.java
+============================================================
+package com.crosskey.propertymanager.modules.property.dto;
+
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import lombok.Data;
+
+@Data
+public class RoomRequest {
+    @NotBlank(message = "Room number is required")
+    private String roomNumber;
+
+    @NotNull(message = "Area is required")
+    @Positive(message = "Area must be positive")
+    private Double areaSqm;
+
+
+
+    private Double basePrice; // Optional - if provided, overrides calculation
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\dto\RoomResponse.java
+============================================================
+package com.crosskey.propertymanager.modules.property.dto;
+
+
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+public class RoomResponse {
+    private UUID id;
+    private String roomNumber;
+    private Double areaSqm;
+    private Double pricePerSqm;
+    private Double basePrice;
+    private String status;
+    private String tenantName;
+    private LocalDateTime createdAt;
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\entity\Floor.java
+============================================================
+package com.crosskey.propertymanager.modules.property.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+@Table(name = "floors")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Floor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "mall_id", nullable = false)
+    private UUID mallId;
+
+    @Column(nullable = false)
+    private String name;
+
+    @Column(name = "order_index")
+    @Builder.Default
+    private int orderIndex = 0;
+
+    @OneToMany(mappedBy = "floorId", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<Room> rooms = new ArrayList<>();
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "price_per_sqm")
+    private Double pricePerSqm;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\entity\Mall.java
+============================================================
+package com.crosskey.propertymanager.modules.property.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "malls")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Mall {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private UUID id;
+
+    private String name;
+    private String address;
+    private Double longitude;
+    private Double latitude;
+
+    @Column(name = "owner_id")
+    private UUID ownerId;
+
+    @Column(name = "created_at")
+    private LocalDateTime createdAt;
+
+    @Column(name = "default_price_per_sqm")
+    private Double defaultPricePerSqm;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\entity\Room.java
+============================================================
+package com.crosskey.propertymanager.modules.property.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "rooms")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Room {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "floor_id", nullable = false)
+    private UUID floorId;
+
+    @Column(name = "room_number", nullable = false)
+    private String roomNumber;
+
+    @Column(name = "area_sqm", nullable = false)
+    private Double areaSqm;
+
+    //@Column(name = "price_per_sqm", nullable = false)
+    //private Double pricePerSqm;
+
+    @Column(name = "base_price", nullable = false)
+    private Double basePrice;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private RoomStatus status = RoomStatus.AVAILABLE;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    public enum RoomStatus {
+        AVAILABLE, OCCUPIED, MAINTENANCE
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\property\service\PropertyService.java
+============================================================
+package com.crosskey.propertymanager.modules.property.service;
+
+
+import com.crosskey.propertymanager.modules.property.dto.*;
+import com.crosskey.propertymanager.modules.property.entity.Floor;
+import com.crosskey.propertymanager.modules.property.entity.Mall;
+import com.crosskey.propertymanager.modules.property.entity.Room;
+import com.crosskey.propertymanager.modules.property.entity.Room.RoomStatus;
+import com.crosskey.propertymanager.modules.tenant.entity.Lease;
+import com.crosskey.propertymanager.repository.*;
+import com.crosskey.propertymanager.shared.exception.BadRequestException;
+import com.crosskey.propertymanager.shared.exception.ResourceNotFoundException;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.UUID;
+import java.util.stream.Collectors;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class PropertyService {
+
+    private final MallRepository mallRepository;
+    private final FloorRepository floorRepository;
+    private final RoomRepository roomRepository;
+    private final LeaseRepository leaseRepository;
+    private final MallAssignmentRepository mallAssignmentRepository;
+
+    // ==================== MALL OPERATIONS ====================
+
+    public MallResponse createMall(UUID ownerId, MallRequest request) {
+        Mall mall = Mall.builder()
+                .name(request.getName())
+                .address(request.getAddress())
+                .longitude(request.getLongitude())
+                .latitude(request.getLatitude())
+                .defaultPricePerSqm(request.getDefaultPricePerSqm())
+                .ownerId(ownerId)
+                .build();
+
+        mall = mallRepository.save(mall);
+
+        // Auto-create floors if numberOfFloors provided
+        if (request.getNumberOfFloors() != null && request.getNumberOfFloors() > 0) {
+            for (int i = 0; i < request.getNumberOfFloors(); i++) {
+                Floor floor = Floor.builder()
+                        .mallId(mall.getId())
+                        .name("Floor " + (i + 1))
+                        .orderIndex(i + 1)
+                        .pricePerSqm(mall.getDefaultPricePerSqm())
+                        .build();
+                floorRepository.save(floor);
+            }
+            log.info("Auto-created {} floors for mall: {}", request.getNumberOfFloors(), mall.getId());
+        }
+
+        log.info("Mall created: {} by owner: {}", mall.getId(), ownerId);
+        return mapToMallResponse(mall);
+    }
+
+    public List<MallResponse> getUserMalls(UUID userId, String role) {
+        List<Mall> malls;
+
+        if ("OWNER".equals(role)) {
+            malls = mallRepository.findByOwnerId(userId);
+        } else {
+            // Manager/Receptionist - get assigned malls
+            List<UUID> mallIds = mallAssignmentRepository.findByUserId(userId)
+                    .stream()
+                    .map(ma -> ma.getMallId())
+                    .collect(Collectors.toList());
+            malls = mallRepository.findAllById(mallIds);
+        }
+
+        return malls.stream()
+                .map(this::mapToMallResponse)
+                .collect(Collectors.toList());
+    }
+
+    public MallResponse getMall(UUID mallId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+        return mapToMallResponse(mall);
+    }
+
+    public MallResponse updateMall(UUID mallId, MallRequest request, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        mall.setName(request.getName());
+        mall.setAddress(request.getAddress());
+        if (request.getLongitude() != null) mall.setLongitude(request.getLongitude());
+        if (request.getLatitude() != null) mall.setLatitude(request.getLatitude());
+
+        mall = mallRepository.save(mall);
+        return mapToMallResponse(mall);
+    }
+
+    public void deleteMall(UUID mallId, UUID userId) {
+        Mall mall = findMallById(mallId);
+
+        // Only Owner can delete
+        if (!mall.getOwnerId().equals(userId)) {
+            throw new BadRequestException("Only the mall owner can delete this mall");
+        }
+
+        // Check for active leases
+        List<Lease> activeLeases = leaseRepository.findByMallId(mallId)
+                .stream()
+                .filter(Lease::isActive)
+                .collect(Collectors.toList());
+
+        if (!activeLeases.isEmpty()) {
+            throw new BadRequestException("Cannot delete mall with active leases. Terminate all leases first.");
+        }
+
+        mallRepository.delete(mall);
+        log.info("Mall deleted: {}", mallId);
+    }
+
+    // ==================== FLOOR OPERATIONS ====================
+
+    public FloorResponse createFloor(UUID mallId, FloorRequest request, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Floor floor = Floor.builder()
+                .mallId(mallId)
+                .name(request.getName())
+                .orderIndex(request.getOrderIndex())
+                .pricePerSqm(request.getPricePerSqm()) // NEW
+                .build();
+
+        floor = floorRepository.save(floor);
+        return mapToFloorResponse(floor);
+    }
+
+    public List<FloorResponse> getFloors(UUID mallId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        return floorRepository.findByMallIdOrderByOrderIndex(mallId)
+                .stream()
+                .map(this::mapToFloorResponse)
+                .collect(Collectors.toList());
+    }
+
+    public FloorResponse updateFloor(UUID mallId, UUID floorId, FloorRequest request, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Floor floor = findFloorById(floorId);
+        if (!floor.getMallId().equals(mallId)) {
+            throw new BadRequestException("Floor does not belong to this mall");
+        }
+
+        floor.setName(request.getName());
+        floor.setOrderIndex(request.getOrderIndex());
+        floor = floorRepository.save(floor);
+        return mapToFloorResponse(floor);
+    }
+
+    public void deleteFloor(UUID mallId, UUID floorId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Floor floor = findFloorById(floorId);
+        if (!floor.getMallId().equals(mallId)) {
+            throw new BadRequestException("Floor does not belong to this mall");
+        }
+
+        // Check if floor has rooms with active leases
+        List<Room> rooms = roomRepository.findByFloorId(floorId);
+        for (Room room : rooms) {
+            if (room.getStatus() == RoomStatus.OCCUPIED) {
+                throw new BadRequestException("Cannot delete floor with occupied rooms");
+            }
+        }
+
+        floorRepository.delete(floor);
+        log.info("Floor deleted: {}", floorId);
+    }
+
+    // ==================== ROOM OPERATIONS ====================
+
+    public RoomResponse createRoom(UUID mallId, UUID floorId, RoomRequest request, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Floor floor = findFloorById(floorId);
+        if (!floor.getMallId().equals(mallId)) {
+            throw new BadRequestException("Floor does not belong to this mall");
+        }
+
+        boolean roomExists = roomRepository.findByRoomNumberAndFloorId(request.getRoomNumber(), floorId).isPresent();
+        if (roomExists) {
+            throw new BadRequestException("Room number already exists on this floor");
+        }
+
+        // Calculate price: Room override â†’ Floor price â†’ Mall default
+        Double basePrice = request.getBasePrice();
+        if (basePrice == null) {
+            Double pricePerSqm = floor.getPricePerSqm();
+            if (pricePerSqm == null) {
+                pricePerSqm = mall.getDefaultPricePerSqm();
+            }
+            if (pricePerSqm == null) {
+                throw new BadRequestException("No price per sqm set. Set it at mall or floor level.");
+            }
+            basePrice = request.getAreaSqm() * pricePerSqm;
+        }
+
+        Room room = Room.builder()
+                .floorId(floorId)
+                .roomNumber(request.getRoomNumber())
+                .areaSqm(request.getAreaSqm())
+                .basePrice(basePrice)
+                .status(RoomStatus.AVAILABLE)
+                .build();
+
+        room = roomRepository.save(room);
+        return mapToRoomResponse(room);
+    }
+    public List<RoomResponse> getRoomsByMall(UUID mallId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        List<Room> rooms = roomRepository.findByMallId(mallId);
+        return rooms.stream()
+                .map(this::mapToRoomResponse)
+                .collect(Collectors.toList());
+    }
+
+    public List<RoomResponse> getRoomsByFloor(UUID mallId, UUID floorId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Floor floor = findFloorById(floorId);
+        if (!floor.getMallId().equals(mallId)) {
+            throw new BadRequestException("Floor does not belong to this mall");
+        }
+
+        return roomRepository.findByFloorId(floorId)
+                .stream()
+                .map(this::mapToRoomResponse)
+                .collect(Collectors.toList());
+    }
+
+    public RoomResponse getRoom(UUID mallId, UUID roomId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Room room = findRoomById(roomId);
+        validateRoomInMall(room, mallId);
+        return mapToRoomResponse(room);
+    }
+
+    public RoomResponse updateRoom(UUID mallId, UUID roomId, RoomRequest request, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Room room = findRoomById(roomId);
+        validateRoomInMall(room, mallId);
+
+        if (room.getStatus() == RoomStatus.OCCUPIED) {
+            throw new BadRequestException("Cannot edit an occupied room");
+        }
+
+        room.setRoomNumber(request.getRoomNumber());
+        room.setAreaSqm(request.getAreaSqm());
+
+        Double basePrice = request.getBasePrice();
+        if (basePrice == null) {
+            Floor floor = findFloorById(room.getFloorId());
+            Double pricePerSqm = floor.getPricePerSqm();
+            if (pricePerSqm == null) {
+                pricePerSqm = mall.getDefaultPricePerSqm();
+            }
+            basePrice = request.getAreaSqm() * pricePerSqm;
+        }
+        room.setBasePrice(basePrice);
+
+        room = roomRepository.save(room);
+        return mapToRoomResponse(room);
+    }
+    public void deleteRoom(UUID mallId, UUID roomId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        Room room = findRoomById(roomId);
+        validateRoomInMall(room, mallId);
+
+        if (room.getStatus() == RoomStatus.OCCUPIED) {
+            throw new BadRequestException("Cannot delete an occupied room");
+        }
+
+        // Check for payment history
+        boolean hasPayments = leaseRepository.findByRoomId(roomId)
+                .stream()
+                .anyMatch(lease -> !leaseRepository.findById(lease.getId()).isEmpty());
+
+        if (hasPayments) {
+            throw new BadRequestException("Cannot delete room with payment history. Mark as MAINTENANCE instead.");
+        }
+
+        roomRepository.delete(room);
+        log.info("Room deleted: {}", roomId);
+    }
+
+    // ==================== FINANCIAL REPORTS ====================
+
+    public Object getFinancialReport(UUID mallId, UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
+
+        long totalRooms = roomRepository.countByMallId(mallId);
+        long occupiedRooms = roomRepository.countByMallIdAndStatus(mallId, RoomStatus.OCCUPIED);
+        long vacantRooms = roomRepository.countByMallIdAndStatus(mallId, RoomStatus.AVAILABLE);
+        long maintenanceRooms = roomRepository.countByMallIdAndStatus(mallId, RoomStatus.MAINTENANCE);
+
+        return java.util.Map.of(
+                "mallName", mall.getName(),
+                "totalRooms", totalRooms,
+                "occupiedRooms", occupiedRooms,
+                "vacantRooms", vacantRooms,
+                "maintenanceRooms", maintenanceRooms,
+                "occupancyRate", totalRooms > 0 ? (double) occupiedRooms / totalRooms * 100 : 0
+        );
+    }
+
+    // ==================== PRIVATE HELPERS ====================
+
+    private Mall findMallById(UUID id) {
+        return mallRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Mall not found: " + id));
+    }
+
+    private Floor findFloorById(UUID id) {
+        return floorRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Floor not found: " + id));
+    }
+
+    private Room findRoomById(UUID id) {
+        return roomRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found: " + id));
+    }
+
+    private void validateMallAccess(Mall mall, UUID userId, String role) {
+        if ("OWNER".equals(role)) {
+            if (!mall.getOwnerId().equals(userId)) {
+                throw new BadRequestException("You do not own this mall");
+            }
+        } else {
+            // Manager/Receptionist - check assignment
+            boolean assigned = mallAssignmentRepository
+                    .existsByUserIdAndMallId(userId, mall.getId());
+            if (!assigned) {
+                throw new BadRequestException("You are not assigned to this mall");
+            }
+        }
+    }
+
+    private void validateRoomInMall(Room room, UUID mallId) {
+        Floor floor = findFloorById(room.getFloorId());
+        if (!floor.getMallId().equals(mallId)) {
+            throw new BadRequestException("Room does not belong to this mall");
+        }
+    }
+
+    private MallResponse mapToMallResponse(Mall mall) {
+        List<Floor> floors = floorRepository.findByMallIdOrderByOrderIndex(mall.getId());
+        long totalRooms = roomRepository.countByMallId(mall.getId());
+        long occupiedRooms = roomRepository.countByMallIdAndStatus(mall.getId(), RoomStatus.OCCUPIED);
+        long vacantRooms = roomRepository.countByMallIdAndStatus(mall.getId(), RoomStatus.AVAILABLE);
+
+        return MallResponse.builder()
+                .id(mall.getId())
+                .name(mall.getName())
+                .address(mall.getAddress())
+                .longitude(mall.getLongitude())
+                .latitude(mall.getLatitude())
+                .totalFloors(floors.size())
+                .totalRooms((int) totalRooms)
+                .occupiedRooms((int) occupiedRooms)
+                .vacantRooms((int) vacantRooms)
+                .createdAt(mall.getCreatedAt())
+                .floors(floors.stream().map(this::mapToFloorResponse).collect(Collectors.toList()))
+                .build();
+    }
+
+    private FloorResponse mapToFloorResponse(Floor floor) {
+        List<Room> rooms = roomRepository.findByFloorId(floor.getId());
+        long occupied = rooms.stream().filter(r -> r.getStatus() == RoomStatus.OCCUPIED).count();
+
+        return FloorResponse.builder()
+                .id(floor.getId())
+                .name(floor.getName())
+                .orderIndex(floor.getOrderIndex())
+                .totalRooms(rooms.size())
+                .occupiedRooms((int) occupied)
+                .createdAt(floor.getCreatedAt())
+                .rooms(rooms.stream().map(this::mapToRoomResponse).collect(Collectors.toList()))
+                .build();
+    }
+
+    private RoomResponse mapToRoomResponse(Room room) {
+        Floor floor = findFloorById(room.getFloorId());
+        Mall mall = findMallById(floor.getMallId());
+
+        Double effectivePricePerSqm = floor.getPricePerSqm();
+        if (effectivePricePerSqm == null) {
+            effectivePricePerSqm = mall.getDefaultPricePerSqm();
+        }
+
+        return RoomResponse.builder()
+                .id(room.getId())
+                .roomNumber(room.getRoomNumber())
+                .areaSqm(room.getAreaSqm())
+                .pricePerSqm(effectivePricePerSqm)
+                .basePrice(room.getBasePrice())
+                .status(room.getStatus().name())
+                .createdAt(room.getCreatedAt())
+                .build();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\staff\controller\StaffController.java
+============================================================
+package com.crosskey.propertymanager.modules.staff.controller;
+
+
+
+import com.crosskey.propertymanager.modules.staff.service.StaffService;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class StaffController {
+
+    private final StaffService staffService;
+
+    // Invite staff (Owner only)
+    @PostMapping("/owner/staff")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<String>> inviteStaff(@RequestBody Map<String, Object> request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Staff invitation endpoint ready"));
+    }
+
+    // List staff
+    @GetMapping("/owner/staff")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<String>> listStaff() {
+        return ResponseEntity.ok(ApiResponse.success("Staff list endpoint ready"));
+    }
+
+    // Remove staff
+    @DeleteMapping("/owner/staff/{staffId}")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<String>> removeStaff(@PathVariable String staffId) {
+        return ResponseEntity.ok(ApiResponse.success("Staff removal endpoint ready - ID: " + staffId));
+    }
+
+    // Submit leave notice (Tenant)
+    @PostMapping("/leases/{leaseId}/leave-notice")
+    @PreAuthorize("hasRole('TENANT')")
+    public ResponseEntity<ApiResponse<String>> submitLeaveNotice(
+            @PathVariable String leaseId,
+            @RequestBody Map<String, Object> request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Leave notice submission endpoint ready for lease: " + leaseId));
+    }
+
+    // List leave notices for mall (Staff)
+    @GetMapping("/malls/{mallId}/leave-notices")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> getLeaveNotices(@PathVariable String mallId) {
+        return ResponseEntity.ok(ApiResponse.success("Leave notices list endpoint ready for mall: " + mallId));
+    }
+
+    // Acknowledge leave notice
+    @PutMapping("/leave-notices/{noticeId}/acknowledge")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> acknowledgeLeaveNotice(
+            @PathVariable String noticeId,
+            @RequestBody Map<String, String> request) {
+        return ResponseEntity.ok(ApiResponse.success("Leave notice acknowledgment endpoint ready - ID: " + noticeId));
+    }
+
+    // Get audit logs
+    @GetMapping("/owner/audit-logs")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<String>> getAuditLogs(
+            @RequestParam(required = false) String startDate,
+            @RequestParam(required = false) String endDate) {
+        return ResponseEntity.ok(ApiResponse.success("Audit logs endpoint ready"));
+    }
+}
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\staff\entity\AuditLog.java
+============================================================
+package com.crosskey.propertymanager.modules.staff.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "audit_logs")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class AuditLog {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "actor_id", nullable = false)
+    private UUID actorId;
+
+    @Column(nullable = false)
+    private String action;
+
+    @Column(name = "target_type", nullable = false)
+    private String targetType;
+
+    @Column(name = "target_id", nullable = false)
+    private UUID targetId;
+
+    @Column(name = "old_value", columnDefinition = "TEXT")
+    private String oldValue;
+
+    @Column(name = "new_value", columnDefinition = "TEXT")
+    private String newValue;
+
+    @Column(nullable = false)
+    private LocalDateTime timestamp;
+
+    @PrePersist
+    protected void onCreate() {
+        timestamp = LocalDateTime.now();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\staff\entity\LeaveNotice.java
+============================================================
+package com.crosskey.propertymanager.modules.staff.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "leave_notices")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class LeaveNotice {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "lease_id", nullable = false)
+    private UUID leaseId;
+
+    @Column(name = "tenant_id", nullable = false)
+    private UUID tenantId;
+
+    @Column(name = "notice_date", nullable = false)
+    private LocalDate noticeDate;
+
+    @Column(name = "intended_leave_date", nullable = false)
+    private LocalDate intendedLeaveDate;
+
+    @Column(length = 1000)
+    private String reason;
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    @Builder.Default
+    private LeaveStatus status = LeaveStatus.PENDING;
+
+    @Column(name = "acknowledged_by")
+    private UUID acknowledgedBy;
+
+    @Column(name = "acknowledged_at")
+    private LocalDateTime acknowledgedAt;
+
+    @Column(name = "acknowledgment_notes")
+    private String acknowledgmentNotes;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        if (noticeDate == null) {
+            noticeDate = LocalDate.now();
+        }
+    }
+
+    public enum LeaveStatus {
+        PENDING, ACKNOWLEDGED, COMPLETED
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\staff\service\StaffService.java
+============================================================
+package com.crosskey.propertymanager.modules.staff.service;
+
+
+
+import com.crosskey.propertymanager.repository.AuditLogRepository;
+import com.crosskey.propertymanager.repository.LeaveNoticeRepository;
+import com.crosskey.propertymanager.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class StaffService {
+
+    private final UserRepository userRepository;
+    private final LeaveNoticeRepository leaveNoticeRepository;
+    private final AuditLogRepository auditLogRepository;
+
+    // Staff invitation logic - implement in next phase
+    // Staff removal logic - implement in next phase
+    // Leave notice CRUD - implement in next phase
+    // Audit logging - implement in next phase
+    // Email notification for invitations - implement in next phase
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\superadmin\controller\SuperAdminModuleController.java
+============================================================
+package com.crosskey.propertymanager.modules.superadmin.controller;
+
+
+
+import com.crosskey.propertymanager.modules.superadmin.service.SuperAdminService;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+
+@RestController
+@RequestMapping("/api/admin")
+@PreAuthorize("hasRole('SUPER_ADMIN')")
+@RequiredArgsConstructor
+public class SuperAdminModuleController {
+
+    private final SuperAdminService superAdminService;
+
+    // Platform statistics
+    @GetMapping("/stats")
+    public ResponseEntity<ApiResponse<String>> getPlatformStats() {
+        return ResponseEntity.ok(ApiResponse.success("Platform statistics endpoint ready"));
+    }
+
+    // List all owners
+    @GetMapping("/owners")
+    public ResponseEntity<ApiResponse<String>> listAllOwners(
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.success("All owners list endpoint ready"));
+    }
+
+    // Get owner details
+    @GetMapping("/owners/{ownerId}")
+    public ResponseEntity<ApiResponse<String>> getOwnerDetails(@PathVariable String ownerId) {
+        return ResponseEntity.ok(ApiResponse.success("Owner details endpoint ready - ID: " + ownerId));
+    }
+
+    // Suspend/Activate owner
+    @PutMapping("/owners/{ownerId}/status")
+    public ResponseEntity<ApiResponse<String>> toggleOwnerStatus(
+            @PathVariable String ownerId,
+            @RequestBody Map<String, Boolean> request) {
+        return ResponseEntity.ok(ApiResponse.success("Owner status toggle endpoint ready - ID: " + ownerId));
+    }
+
+    // Create owner manually
+    @PostMapping("/owners")
+    public ResponseEntity<ApiResponse<String>> createOwner(@RequestBody Map<String, Object> request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Owner creation endpoint ready"));
+    }
+
+    // List all malls (across all owners)
+    @GetMapping("/malls")
+    public ResponseEntity<ApiResponse<String>> listAllMalls(
+            @RequestParam(required = false, defaultValue = "0") int page,
+            @RequestParam(required = false, defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.success("All malls list endpoint ready"));
+    }
+
+    // System configuration
+    @GetMapping("/config")
+    public ResponseEntity<ApiResponse<String>> getSystemConfig() {
+        return ResponseEntity.ok(ApiResponse.success("System configuration endpoint ready"));
+    }
+
+    @PutMapping("/config")
+    public ResponseEntity<ApiResponse<String>> updateSystemConfig(@RequestBody Map<String, Object> request) {
+        return ResponseEntity.ok(ApiResponse.success("System configuration update endpoint ready"));
+    }
+}
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\superadmin\service\SuperAdminService.java
+============================================================
+package com.crosskey.propertymanager.modules.superadmin.service;
+
+
+
+import com.crosskey.propertymanager.repository.UserRepository;
+import com.crosskey.propertymanager.repository.MallRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class SuperAdminService {
+
+    private final UserRepository userRepository;
+    private final MallRepository mallRepository;
+
+    // Platform statistics aggregation - implement in next phase
+    // Owner management - implement in next phase
+    // System configuration - implement in next phase
+    // Manual owner creation - implement in next phase
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\tenant\controller\TenantController.java
+============================================================
+package com.crosskey.propertymanager.modules.tenant.controller;
+
+
+
+import com.crosskey.propertymanager.modules.tenant.service.TenantService;
+import com.crosskey.propertymanager.shared.util.ApiResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+@RequiredArgsConstructor
+public class TenantController {
+
+    private final TenantService tenantService;
+
+    // Tenant search
+    @GetMapping("/malls/{mallId}/tenants/search")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> searchTenants(
+            @PathVariable String mallId,
+            @RequestParam(required = false) String phone,
+            @RequestParam(required = false) String name) {
+        return ResponseEntity.ok(ApiResponse.success("Tenant search endpoint ready for mall: " + mallId));
+    }
+
+    // Link tenant to room
+    @PostMapping("/malls/{mallId}/tenants/link")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> linkTenant(
+            @PathVariable String mallId,
+            @RequestBody Map<String, Object> request) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Tenant linking endpoint ready for mall: " + mallId));
+    }
+
+    // List tenants for a mall
+    @GetMapping("/malls/{mallId}/tenants")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
+    public ResponseEntity<ApiResponse<String>> listTenants(@PathVariable String mallId) {
+        return ResponseEntity.ok(ApiResponse.success("List tenants endpoint ready for mall: " + mallId));
+    }
+
+    // Lease management
+    @GetMapping("/leases")
+    public ResponseEntity<ApiResponse<String>> getUserLeases() {
+        return ResponseEntity.ok(ApiResponse.success("User leases endpoint ready"));
+    }
+
+    @GetMapping("/leases/{leaseId}")
+    public ResponseEntity<ApiResponse<String>> getLease(@PathVariable String leaseId) {
+        return ResponseEntity.ok(ApiResponse.success("Get lease endpoint ready - ID: " + leaseId));
+    }
+
+    @PutMapping("/leases/{leaseId}")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    public ResponseEntity<ApiResponse<String>> updateLease(
+            @PathVariable String leaseId,
+            @RequestBody Map<String, Object> request) {
+        return ResponseEntity.ok(ApiResponse.success("Lease update endpoint ready - ID: " + leaseId));
+    }
+
+    @PostMapping("/leases/{leaseId}/terminate")
+    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
+    public ResponseEntity<ApiResponse<String>> terminateLease(@PathVariable String leaseId) {
+        return ResponseEntity.ok(ApiResponse.success("Lease termination endpoint ready - ID: " + leaseId));
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\tenant\entity\Lease.java
+============================================================
+package com.crosskey.propertymanager.modules.tenant.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "leases")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class Lease {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "tenant_id", nullable = false)
+    private UUID tenantId;
+
+    @Column(name = "room_id", nullable = false)
+    private UUID roomId;
+
+    @Column(name = "start_date", nullable = false)
+    private LocalDate startDate;
+
+    @Column(name = "end_date")
+    private LocalDate endDate;
+
+    @Column(name = "monthly_rent", nullable = false)
+    private Double monthlyRent;
+
+    @Column(name = "rent_due_day", nullable = false)
+    @Builder.Default
+    private int rentDueDay = 5;
+
+    @Column(name = "is_active", nullable = false)
+    @Builder.Default
+    private boolean isActive = true;
+
+    @Column(name = "created_at", updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at")
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+        updatedAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\tenant\entity\MallAssignment.java
+============================================================
+package com.crosskey.propertymanager.modules.tenant.entity;
+
+
+
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Entity
+@Table(name = "mall_assignments")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+@EqualsAndHashCode(onlyExplicitlyIncluded = true)
+public class MallAssignment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    @EqualsAndHashCode.Include
+    private UUID id;
+
+    @Column(name = "user_id", nullable = false)
+    private UUID userId;
+
+    @Column(name = "mall_id", nullable = false)
+    private UUID mallId;
+
+    @Column(name = "assigned_at", nullable = false)
+    private LocalDateTime assignedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        assignedAt = LocalDateTime.now();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\modules\tenant\service\TenantService.java
+============================================================
+package com.crosskey.propertymanager.modules.tenant.service;
+
+
+
+import com.crosskey.propertymanager.repository.LeaseRepository;
+import com.crosskey.propertymanager.repository.MallAssignmentRepository;
+import com.crosskey.propertymanager.repository.UserRepository;
+import com.crosskey.propertymanager.repository.RoomRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+@RequiredArgsConstructor
+@Slf4j
+@Transactional
+public class TenantService {
+
+    private final UserRepository userRepository;
+    private final LeaseRepository leaseRepository;
+    private final MallAssignmentRepository mallAssignmentRepository;
+    private final RoomRepository roomRepository;
+
+    // Tenant search logic - implement in next phase
+    // Tenant linking logic - implement in next phase
+    // Lease CRUD operations - implement in next phase
+    // Validation: room must be AVAILABLE before linking - implement in next phase
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\AnnouncementRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.notification.entity.Announcement;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.UUID;
+
+public interface AnnouncementRepository extends JpaRepository<Announcement, UUID> {
+    List<Announcement> findByMallIdOrderByCreatedAtDesc(UUID mallId);
+    List<Announcement> findByMallId(UUID mallId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\AuditLogRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.staff.entity.AuditLog;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.UUID;
+
+public interface AuditLogRepository extends JpaRepository<AuditLog, UUID> {
+    List<AuditLog> findByActorIdOrderByTimestampDesc(UUID actorId);
+    List<AuditLog> findByTargetTypeAndTargetId(String targetType, UUID targetId);
+    List<AuditLog> findByTimestampBetween(LocalDateTime start, LocalDateTime end);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\FloorRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.property.entity.Floor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.UUID;
+
+public interface FloorRepository extends JpaRepository<Floor, UUID> {
+    List<Floor> findByMallIdOrderByOrderIndex(UUID mallId);
+    long countByMallId(UUID mallId);
+    List<Floor> findByMallId(UUID mallId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\LeaseRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+import com.crosskey.propertymanager.modules.tenant.entity.Lease;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface LeaseRepository extends JpaRepository<Lease, UUID> {
+    List<Lease> findByTenantId(UUID tenantId);
+    List<Lease> findByRoomId(UUID roomId);
+    Optional<Lease> findByRoomIdAndIsActiveTrue(UUID roomId);
+    List<Lease> findByIsActiveTrue();
+    List<Lease> findByTenantIdAndIsActiveTrue(UUID tenantId);
+
+    @Query("SELECT l FROM Lease l WHERE l.roomId IN " +
+            "(SELECT r.id FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId))")
+    List<Lease> findByMallId(UUID mallId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\LeaveNoticeRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.staff.entity.LeaveNotice;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import java.util.List;
+import java.util.UUID;
+
+public interface LeaveNoticeRepository extends JpaRepository<LeaveNotice, UUID> {
+    List<LeaveNotice> findByTenantId(UUID tenantId);
+    List<LeaveNotice> findByLeaseId(UUID leaseId);
+    List<LeaveNotice> findByStatus(LeaveNotice.LeaveStatus status);
+
+    @Query("SELECT ln FROM LeaveNotice ln WHERE ln.leaseId IN " +
+            "(SELECT l.id FROM Lease l WHERE l.roomId IN " +
+            "(SELECT r.id FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId)))")
+    List<LeaveNotice> findByMallId(UUID mallId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\MallAssignmentRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+import com.crosskey.propertymanager.modules.tenant.entity.MallAssignment;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface MallAssignmentRepository extends JpaRepository<MallAssignment, UUID> {
+    List<MallAssignment> findByUserId(UUID userId);
+    List<MallAssignment> findByMallId(UUID mallId);
+    Optional<MallAssignment> findByUserIdAndMallId(UUID userId, UUID mallId);
+    boolean existsByUserIdAndMallId(UUID userId, UUID mallId);
+    void deleteByUserIdAndMallId(UUID userId, UUID mallId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\MallRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.property.entity.Mall;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface MallRepository extends JpaRepository<Mall, UUID> {
+    List<Mall> findByOwnerId(UUID ownerId);
+    Optional<Mall> findByIdAndOwnerId(UUID id, UUID ownerId);
+    long countByOwnerId(UUID ownerId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\NotificationRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.notification.entity.Notification;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.List;
+import java.util.UUID;
+
+public interface NotificationRepository extends JpaRepository<Notification, UUID> {
+    List<Notification> findByUserIdOrderByCreatedAtDesc(UUID userId);
+    List<Notification> findByUserIdAndIsReadFalse(UUID userId);
+    long countByUserIdAndIsReadFalse(UUID userId);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\PaymentRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.payment.entity.Payment;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface PaymentRepository extends JpaRepository<Payment, UUID> {
+    List<Payment> findByLeaseId(UUID leaseId);
+    Optional<Payment> findByLeaseIdAndDueDate(UUID leaseId, LocalDate dueDate);
+    List<Payment> findByStatus(Payment.PaymentStatus status);
+
+    @Query("SELECT p FROM Payment p WHERE p.leaseId IN " +
+            "(SELECT l.id FROM Lease l WHERE l.roomId IN " +
+            "(SELECT r.id FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId)))")
+    List<Payment> findByMallId(UUID mallId);
+
+    @Query("SELECT p FROM Payment p WHERE p.leaseId IN " +
+            "(SELECT l.id FROM Lease l WHERE l.roomId IN " +
+            "(SELECT r.id FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId))) " +
+            "AND p.status = :status")
+    List<Payment> findByMallIdAndStatus(UUID mallId, Payment.PaymentStatus status);
+
+    List<Payment> findByLeaseIdAndStatus(UUID leaseId, Payment.PaymentStatus status);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\RefreshTokenRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.auth.entity.RefreshToken;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface RefreshTokenRepository extends JpaRepository<RefreshToken, UUID> {
+    Optional<RefreshToken> findByToken(String token);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\RoomRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.property.entity.Room;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface RoomRepository extends JpaRepository<Room, UUID> {
+    List<Room> findByFloorId(UUID floorId);
+    Optional<Room> findByRoomNumberAndFloorId(String roomNumber, UUID floorId);
+    long countByFloorId(UUID floorId);
+    long countByFloorIdAndStatus(UUID floorId, Room.RoomStatus status);
+    List<Room> findByFloorIdAndStatus(UUID floorId, Room.RoomStatus status);
+
+    @Query("SELECT r FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId)")
+    List<Room> findByMallId(UUID mallId);
+
+    @Query("SELECT COUNT(r) FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId)")
+    long countByMallId(UUID mallId);
+
+    @Query("SELECT COUNT(r) FROM Room r WHERE r.floorId IN " +
+            "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId) AND r.status = :status")
+    long countByMallIdAndStatus(UUID mallId, Room.RoomStatus status);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\repository\UserRepository.java
+============================================================
+package com.crosskey.propertymanager.repository;
+
+
+
+import com.crosskey.propertymanager.modules.auth.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import java.util.Optional;
+import java.util.UUID;
+
+public interface UserRepository extends JpaRepository<User, UUID> {
+    Optional<User> findByEmail(String email);
+    Optional<User> findByPhone(String phone);
+    Optional<User> findByVerificationCode(String code);
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\scheduler\RentBillingScheduler.java
+============================================================
+package com.crosskey.propertymanager.scheduler;
+
+
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+@Slf4j
+public class RentBillingScheduler {
+
+    /**
+     * Runs daily at midnight to:
+     * 1. Generate pending payment records for active leases
+     * 2. Mark overdue payments
+     * 3. Send rent due reminders
+     *
+     * Will be implemented in next phase with PaymentService integration
+     */
+    @Scheduled(cron = "0 0 0 * * ?")
+    public void processDailyBilling() {
+        log.debug("Daily billing job triggered - implement billing logic in PaymentService");
+        // TODO: Implement in PaymentService
+        // - Check all active leases
+        // - If no payment exists for current billing period, create one
+        // - Mark any pending payments past due date as OVERDUE
+    }
+
+    /**
+     * Runs every hour to send notifications
+     */
+    @Scheduled(cron = "0 0 * * * ?")
+    public void sendNotifications() {
+        log.debug("Notification job triggered - implement in NotificationService");
+        // TODO: Implement in NotificationService
+        // - Send rent due reminders (configurable days before due)
+        // - Send overdue alerts to tenants and admins
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\config\AppConfig.java
+============================================================
+package com.crosskey.propertymanager.shared.config;
+
+
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import java.util.Random;
+
+@Configuration
+public class AppConfig {
+
+    @Bean
+    public Random random() {
+        return new Random();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\config\CorsConfig.java
+============================================================
+package com.crosskey.propertymanager.shared.config;
+
+
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import org.springframework.web.filter.CorsFilter;
+
+import java.util.Arrays;
+import java.util.Collections;
+
+@Configuration
+public class CorsConfig {
+
+    @Bean
+    public CorsFilter corsFilter() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowCredentials(true);
+        config.setAllowedOriginPatterns(Collections.singletonList("*"));
+        config.setAllowedHeaders(Arrays.asList(
+                "Origin", "Content-Type", "Accept", "Authorization"));
+        config.setAllowedMethods(Arrays.asList(
+                "GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+        config.setExposedHeaders(Arrays.asList("Authorization"));
+        config.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", config);
+        return new CorsFilter(source);
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\exception\BadRequestException.java
+============================================================
+package com.crosskey.propertymanager.shared.exception;
+
+
+
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(HttpStatus.BAD_REQUEST)
+@Getter
+public class BadRequestException extends RuntimeException {
+    public BadRequestException(String message) {
+        super(message);
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\exception\GlobalExceptionHandler.java
+============================================================
+package com.crosskey.propertymanager.shared.exception;
+
+
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.LocalDateTime;
+import java.util.HashMap;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+
+    @ExceptionHandler(ResourceNotFoundException.class)
+    public ResponseEntity<Map<String, Object>> handleNotFound(ResourceNotFoundException ex) {
+        return buildResponse(HttpStatus.NOT_FOUND, ex.getMessage());
+    }
+
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<Map<String, Object>> handleBadRequest(BadRequestException ex) {
+        return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage());
+    }
+
+    @ExceptionHandler(BadCredentialsException.class)
+    public ResponseEntity<Map<String, Object>> handleBadCredentials(BadCredentialsException ex) {
+        return buildResponse(HttpStatus.UNAUTHORIZED, "Invalid email/phone or password");
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, Object>> handleValidation(MethodArgumentNotValidException ex) {
+        Map<String, String> errors = new HashMap<>();
+        ex.getBindingResult().getAllErrors().forEach(error -> {
+            String field = ((FieldError) error).getField();
+            String message = error.getDefaultMessage();
+            errors.put(field, message);
+        });
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("status", 400);
+        body.put("errors", errors);
+        return ResponseEntity.badRequest().body(body);
+    }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<Map<String, Object>> handleGeneral(Exception ex) {
+        return buildResponse(HttpStatus.INTERNAL_SERVER_ERROR, "An unexpected error occurred");
+    }
+
+    private ResponseEntity<Map<String, Object>> buildResponse(HttpStatus status, String message) {
+        Map<String, Object> body = new HashMap<>();
+        body.put("timestamp", LocalDateTime.now());
+        body.put("status", status.value());
+        body.put("message", message);
+        return ResponseEntity.status(status).body(body);
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\exception\ResourceNotFoundException.java
+============================================================
+package com.crosskey.propertymanager.shared.exception;
+
+
+
+import lombok.Getter;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+@ResponseStatus(HttpStatus.NOT_FOUND)
+@Getter
+public class ResourceNotFoundException extends RuntimeException {
+    public ResourceNotFoundException(String message) {
+        super(message);
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\security\CustomUserDetailsService.java
+============================================================
+package com.crosskey.propertymanager.shared.security;
+
+
+
+import com.crosskey.propertymanager.modules.auth.entity.User;
+import com.crosskey.propertymanager.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.stereotype.Service;
+
+import java.util.UUID;
+
+@Service
+@RequiredArgsConstructor
+public class CustomUserDetailsService implements UserDetailsService {
+
+    private final UserRepository userRepository;
+
+    @Override
+    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        User user = userRepository.findByEmail(username)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
+
+        return org.springframework.security.core.userdetails.User
+                .withUsername(user.getId().toString())
+                .password(user.getPasswordHash())
+                .authorities("ROLE_" + user.getRole().name())
+                .build();
+    }
+
+    public UserDetails loadUserById(UUID userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UsernameNotFoundException("User not found: " + userId));
+
+        return org.springframework.security.core.userdetails.User
+                .withUsername(user.getId().toString())
+                .password(user.getPasswordHash())
+                .authorities("ROLE_" + user.getRole().name())
+                .build();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\security\JwtAuthenticationFilter.java
+============================================================
+package com.crosskey.propertymanager.shared.security;
+
+
+
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.util.StringUtils;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.Collections;
+import java.util.UUID;
+
+@Component
+@RequiredArgsConstructor
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtTokenProvider tokenProvider;
+
+    @Override
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain filterChain) throws ServletException, IOException {
+        String token = extractToken(request);
+
+        if (StringUtils.hasText(token) && tokenProvider.validateToken(token)) {
+            UUID userId = tokenProvider.getUserIdFromToken(token);
+            String role = tokenProvider.getRoleFromToken(token);
+
+            UsernamePasswordAuthenticationToken authentication =
+                    new UsernamePasswordAuthenticationToken(
+                            userId,
+                            null,
+                            Collections.singletonList(new SimpleGrantedAuthority("ROLE_" + role))
+                    );
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+        }
+
+        filterChain.doFilter(request, response);
+    }
+
+    private String extractToken(HttpServletRequest request) {
+        String bearerToken = request.getHeader("Authorization");
+        if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
+            return bearerToken.substring(7);
+        }
+        return null;
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\security\JwtTokenProvider.java
+============================================================
+package com.crosskey.propertymanager.shared.security;
+
+
+
+import io.jsonwebtoken.*;
+import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+
+import javax.crypto.SecretKey;
+import java.nio.charset.StandardCharsets;
+import java.util.Date;
+import java.util.UUID;
+
+@Component
+public class JwtTokenProvider {
+
+    private final SecretKey key;
+    private final long accessTokenExpiration;
+    private final long refreshTokenExpiration;
+
+    public JwtTokenProvider(
+            @Value("${app.jwt.secret}") String secret,
+            @Value("${app.jwt.access-token-expiration}") long accessTokenExpiration,
+            @Value("${app.jwt.refresh-token-expiration}") long refreshTokenExpiration) {
+        this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+        this.accessTokenExpiration = accessTokenExpiration;
+        this.refreshTokenExpiration = refreshTokenExpiration;
+    }
+
+    public String generateAccessToken(UUID userId, String email, String role) {
+        Date now = new Date();
+        Date expiry = new Date(now.getTime() + accessTokenExpiration);
+
+        return Jwts.builder()
+                .subject(userId.toString())
+                .claim("email", email)
+                .claim("role", role)
+                .issuedAt(now)
+                .expiration(expiry)
+                .signWith(key)
+                .compact();
+    }
+
+    public String generateRefreshToken(UUID userId) {
+        Date now = new Date();
+        Date expiry = new Date(now.getTime() + refreshTokenExpiration);
+
+        return Jwts.builder()
+                .subject(userId.toString())
+                .claim("type", "refresh")
+                .issuedAt(now)
+                .expiration(expiry)
+                .signWith(key)
+                .compact();
+    }
+
+    public boolean validateToken(String token) {
+        try {
+            Jwts.parser().verifyWith(key).build().parseSignedClaims(token);
+            return true;
+        } catch (JwtException | IllegalArgumentException e) {
+            return false;
+        }
+    }
+
+    public UUID getUserIdFromToken(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        return UUID.fromString(claims.getSubject());
+    }
+
+    public String getRoleFromToken(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
+        return claims.get("role", String.class);
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\security\SecurityConfig.java
+============================================================
+package com.crosskey.propertymanager.shared.security;
+
+
+
+import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+@EnableWebSecurity
+@EnableMethodSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthFilter;
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+        http
+                .csrf(csrf -> csrf.disable())
+                .cors(cors -> {})
+                .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .authorizeHttpRequests(auth -> auth
+                        // Public endpoints
+                        .requestMatchers("/api/auth/register/**").permitAll()
+                        .requestMatchers("/api/auth/login").permitAll()
+                        .requestMatchers("/api/auth/verify-email").permitAll()
+                        .requestMatchers("/api/auth/verify-phone").permitAll()
+                        .requestMatchers("/api/auth/refresh-token").permitAll()
+                        .requestMatchers("/api/auth/demo-login").permitAll()
+                        // Everything else requires authentication
+                        .anyRequest().authenticated()
+                )
+                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
+        return http.build();
+    }
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder(12);
+    }
+
+    @Bean
+    public AuthenticationManager authenticationManager(AuthenticationConfiguration config)
+            throws Exception {
+        return config.getAuthenticationManager();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\shared\util\ApiResponse.java
+============================================================
+package com.crosskey.propertymanager.shared.util;
+
+
+
+import com.fasterxml.jackson.annotation.JsonInclude;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
+@JsonInclude(JsonInclude.Include.NON_NULL)
+public class ApiResponse<T> {
+    private boolean success;
+    private String message;
+    private T data;
+    private String error;
+
+    public static <T> ApiResponse<T> success(String message, T data) {
+        return ApiResponse.<T>builder()
+                .success(true)
+                .message(message)
+                .data(data)
+                .build();
+    }
+
+    public static <T> ApiResponse<T> success(String message) {
+        return ApiResponse.<T>builder()
+                .success(true)
+                .message(message)
+                .build();
+    }
+
+    public static <T> ApiResponse<T> error(String message) {
+        return ApiResponse.<T>builder()
+                .success(false)
+                .error(message)
+                .build();
+    }
+}
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\java\com\crosskey\propertymanager\PropertymanagerApplication.java
+============================================================
+package com.crosskey.propertymanager;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class PropertymanagerApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(PropertymanagerApplication.class, args);
+	}
+
+}
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\main\resources\application.yaml
+============================================================
+server:
+  port: 8080
+
+spring:
+  application:
+    name: crosskey-property-manager
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  mail:
+      host: smtp.gmail.com
+      port: 465
+      username: Crosskeymanager@gmail.com
+      password: ndfeigbevtrdewtn
+      properties:
+        mail:
+          smtp:
+            auth: true
+            ssl:
+              enable: true
+              trust: smtp.gmail.com
+            connectiontimeout: 10000
+            timeout: 10000
+            writetimeout: 10000
+
+app:
+  jwt:
+    secret: ${APP_JWT_SECRET}
+    access-token-expiration: 900000
+    refresh-token-expiration: 604800000
+  verification:
+    code-expiration-minutes: 5
+    email-link-expiration-hours: 24
+    demo-user-email: ${APP_DEMO_USER_EMAIL:demo@akeray.com}
+    demo-user-password: ${APP_DEMO_USER_PASSWORD:demo123}
+  email:
+    method: ${APP_EMAIL_METHOD:smtp}
+    http-api-key: ${APP_EMAIL_HTTP_API_KEY:}
+    http-api-url: ${APP_EMAIL_HTTP_API_URL:}
+    from-address: ${APP_EMAIL_FROM_ADDRESS:Crosskey <onboarding@resend.dev>}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+
+logging:
+  level:
+    com.crosskey: INFO
+    org.springframework.security: WARN
+
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\src\test\java\com\crosskey\propertymanager\PropertymanagerApplicationTests.java
+============================================================
+package com.crosskey.propertymanager;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class PropertymanagerApplicationTests {
+
+	@Test
+	void contextLoads() {
+	}
+
+}
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\docker-compose.yml
+============================================================
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: crosskey-db
+    environment:
+      POSTGRES_DB: akeray_db
+      POSTGRES_USER: ${SPRING_DATASOURCE_USERNAME}
+      POSTGRES_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${SPRING_DATASOURCE_USERNAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  app:
+    build: .
+    container_name: crosskey-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/akeray_db
+      SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD}
+      APP_JWT_SECRET: ${APP_JWT_SECRET}
+      APP_BASE_URL: ${APP_BASE_URL}
+      APP_DEMO_USER_EMAIL: ${APP_DEMO_USER_EMAIL}
+      APP_DEMO_USER_PASSWORD: ${APP_DEMO_USER_PASSWORD}
+      SPRING_MAIL_HOST: ${SPRING_MAIL_HOST:-}
+      SPRING_MAIL_PORT: ${SPRING_MAIL_PORT:-587}
+      SPRING_MAIL_USERNAME: ${SPRING_MAIL_USERNAME:-}
+      SPRING_MAIL_PASSWORD: ${SPRING_MAIL_PASSWORD:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\HELP.md
+============================================================
+# Getting Started
+
+### Reference Documentation
+For further reference, please consider the following sections:
+
+* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
+* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.0.6/maven-plugin)
+* [Create an OCI image](https://docs.spring.io/spring-boot/4.0.6/maven-plugin/build-image.html)
+* [Spring Web](https://docs.spring.io/spring-boot/4.0.6/reference/web/servlet.html)
+* [Spring Security](https://docs.spring.io/spring-boot/4.0.6/reference/web/spring-security.html)
+* [Spring Data JPA](https://docs.spring.io/spring-boot/4.0.6/reference/data/sql.html#data.sql.jpa-and-spring-data)
+
+### Guides
+The following guides illustrate how to use some features concretely:
+
+* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
+* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
+* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
+* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
+* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
+* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
+* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
+
+### Maven Parent overrides
+
+Due to Maven's design, elements are inherited from the parent POM to the project POM.
+While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
+To prevent this, the project POM contains empty overrides for these elements.
+If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+
+
+
+
+============================================================
+FILE: C:\Users\hp\Downloads\propertymanager\propertymanager\pom.xml
+============================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+		 xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.4.1</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+
+	<groupId>com.crosskey</groupId>
+	<artifactId>propertymanager</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Crosskey Property Manager</name>
+	<description>Mall and Commercial Property Management SaaS</description>
+
+	<properties>
+		<java.version>17</java.version>
+		<jjwt.version>0.12.6</jjwt.version>
+	</properties>
+
+	<dependencies>
+		<!-- Spring Boot Starters -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-mail</artifactId>
+		</dependency>
+
+		<!-- PostgreSQL -->
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- JWT -->
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-api</artifactId>
+			<version>${jjwt.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-impl</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>io.jsonwebtoken</groupId>
+			<artifactId>jjwt-jackson</artifactId>
+			<version>${jjwt.version}</version>
+			<scope>runtime</scope>
+		</dependency>
+
+		<!-- Lombok -->
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- DevTools -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<optional>true</optional>
+		</dependency>
+
+		<!-- Test -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.security</groupId>
+			<artifactId>spring-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>

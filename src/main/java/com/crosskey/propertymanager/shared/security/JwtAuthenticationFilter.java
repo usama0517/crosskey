@@ -1,7 +1,5 @@
 package com.crosskey.propertymanager.shared.security;
 
-
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -31,8 +29,19 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = extractToken(request);
 
         if (StringUtils.hasText(token) && tokenProvider.validateToken(token)) {
-            UUID userId = tokenProvider.getUserIdFromToken(token);
             String role = tokenProvider.getRoleFromToken(token);
+
+            // ─── Guard: reject registration-only tokens ─────────────────
+            // These are short-lived tokens issued during Google OAuth signup.
+            // They are NOT valid bearer tokens — they only authorize the
+            // /api/auth/oauth/google/complete endpoint.
+            if ("PENDING_GOOGLE_REGISTRATION".equals(role)) {
+                filterChain.doFilter(request, response);
+                return;
+            }
+            // ────────────────────────────────────────────────────────────
+
+            UUID userId = tokenProvider.getUserIdFromToken(token);
 
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(

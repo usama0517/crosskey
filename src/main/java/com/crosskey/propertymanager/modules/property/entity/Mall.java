@@ -29,6 +29,9 @@ public class Mall {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    @Column(name = "default_price_per_sqm")
+    private Double defaultPricePerSqm;
+
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
