@@ -1,16 +1,18 @@
 package com.crosskey.propertymanager.modules.notification.controller;
 
-
-
+import com.crosskey.propertymanager.modules.notification.entity.Notification;
 import com.crosskey.propertymanager.modules.notification.service.NotificationService;
+import com.crosskey.propertymanager.repository.UserRepository;
+import com.crosskey.propertymanager.shared.exception.ResourceNotFoundException;
 import com.crosskey.propertymanager.shared.util.ApiResponse;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api")
@@ -18,47 +20,57 @@ import java.util.Map;
 public class NotificationController {
 
     private final NotificationService notificationService;
+    private final UserRepository userRepository;
 
-    // Get user notifications
+    private UUID currentUserId(Authentication auth) {
+        return (UUID) auth.getPrincipal();
+    }
+
     @GetMapping("/notifications")
-    public ResponseEntity<ApiResponse<String>> getUserNotifications() {
-        return ResponseEntity.ok(ApiResponse.success("Notifications endpoint ready"));
+    public ResponseEntity<ApiResponse<List<Notification>>> list(Authentication auth) {
+        UUID userId = currentUserId(auth);
+        return ResponseEntity.ok(ApiResponse.success("Notifications retrieved",
+                notificationService.getUserNotifications(userId)));
     }
 
-    // Mark notification as read
+    @GetMapping("/notifications/unread")
+    public ResponseEntity<ApiResponse<List<Notification>>> unread(Authentication auth) {
+        UUID userId = currentUserId(auth);
+        return ResponseEntity.ok(ApiResponse.success("Unread notifications retrieved",
+                notificationService.getUnreadNotifications(userId)));
+    }
+
+    @GetMapping("/notifications/unread-count")
+    public ResponseEntity<ApiResponse<Map<String, Long>>> countUnread(Authentication auth) {
+        UUID userId = currentUserId(auth);
+        return ResponseEntity.ok(ApiResponse.success("Count retrieved",
+                Map.of("count", notificationService.countUnread(userId))));
+    }
+
     @PutMapping("/notifications/{notificationId}/read")
-    public ResponseEntity<ApiResponse<String>> markAsRead(@PathVariable String notificationId) {
-        return ResponseEntity.ok(ApiResponse.success("Mark notification read endpoint ready - ID: " + notificationId));
+    public ResponseEntity<ApiResponse<Void>> markAsRead(Authentication auth,
+                                                        @PathVariable UUID notificationId) {
+        UUID userId = currentUserId(auth);
+        boolean ok = notificationService.markOneAsRead(notificationId, userId);
+        if (!ok) {
+            throw new ResourceNotFoundException("Notification not found");
+        }
+        return ResponseEntity.ok(ApiResponse.success("Notification marked as read"));
     }
 
-    // Mark all as read
     @PutMapping("/notifications/read-all")
-    public ResponseEntity<ApiResponse<String>> markAllAsRead() {
-        return ResponseEntity.ok(ApiResponse.success("Mark all notifications read endpoint ready"));
+    public ResponseEntity<ApiResponse<Map<String, Integer>>> markAllAsRead(Authentication auth) {
+        UUID userId = currentUserId(auth);
+        int count = notificationService.markAllAsRead(userId);
+        return ResponseEntity.ok(ApiResponse.success("All notifications marked as read",
+                Map.of("updated", count)));
     }
 
-    // Create announcement
-    @PostMapping("/malls/{mallId}/announcements")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> createAnnouncement(
-            @PathVariable String mallId,
-            @RequestBody Map<String, String> request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Announcement creation endpoint ready for mall: " + mallId));
-    }
-
-    // List announcements for a mall
-    @GetMapping("/malls/{mallId}/announcements")
-    public ResponseEntity<ApiResponse<String>> getAnnouncements(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("Announcements list endpoint ready for mall: " + mallId));
-    }
-
-    // Delete announcement
-    @DeleteMapping("/malls/{mallId}/announcements/{announcementId}")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER')")
-    public ResponseEntity<ApiResponse<String>> deleteAnnouncement(
-            @PathVariable String mallId,
-            @PathVariable String announcementId) {
-        return ResponseEntity.ok(ApiResponse.success("Announcement deletion endpoint ready - ID: " + announcementId));
+    @DeleteMapping("/notifications/read")
+    public ResponseEntity<ApiResponse<Map<String, Integer>>> deleteRead(Authentication auth) {
+        UUID userId = currentUserId(auth);
+        int count = notificationService.deleteRead(userId);
+        return ResponseEntity.ok(ApiResponse.success("Read notifications cleared",
+                Map.of("deleted", count)));
     }
 }

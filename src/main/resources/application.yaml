@@ -5,6 +5,11 @@ spring:
   application:
     name: crosskey-property-manager
 
+  servlet:
+     multipart:
+        max-file-size: 5MB
+        max-request-size: 10MB
+
   datasource:
     url: ${SPRING_DATASOURCE_URL}
     username: ${SPRING_DATASOURCE_USERNAME}
@@ -55,6 +60,10 @@ app:
     client-id: ${GOOGLE_CLIENT_ID:}
     client-secret: ${GOOGLE_CLIENT_SECRET:}
     redirect-uri: ${GOOGLE_REDIRECT_URI:http://localhost:3000/oauth2/callback/google}
+  upload:
+      dir: ${APP_UPLOAD_DIR:./uploads}
+      max-size-bytes: 5242880        # 5 MB
+      allowed-mime-types: image/jpeg,image/png,application/pdf
 
 logging:
   level:

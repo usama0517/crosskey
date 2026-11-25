@@ -1,42 +1,32 @@
 package com.crosskey.propertymanager.scheduler;
 
-
-
+import com.crosskey.propertymanager.modules.payment.service.PaymentService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
+
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
 
 @Component
 @RequiredArgsConstructor
 @Slf4j
 public class RentBillingScheduler {
 
-    /**
-     * Runs daily at midnight to:
-     * 1. Generate pending payment records for active leases
-     * 2. Mark overdue payments
-     * 3. Send rent due reminders
-     *
-     * Will be implemented in next phase with PaymentService integration
-     */
-    @Scheduled(cron = "0 0 0 * * ?")
-    public void processDailyBilling() {
-        log.debug("Daily billing job triggered - implement billing logic in PaymentService");
-        // TODO: Implement in PaymentService
-        // - Check all active leases
-        // - If no payment exists for current billing period, create one
-        // - Mark any pending payments past due date as OVERDUE
-    }
+    private final PaymentService paymentService;
 
-    /**
-     * Runs every hour to send notifications
-     */
-    @Scheduled(cron = "0 0 * * * ?")
-    public void sendNotifications() {
-        log.debug("Notification job triggered - implement in NotificationService");
-        // TODO: Implement in NotificationService
-        // - Send rent due reminders (configurable days before due)
-        // - Send overdue alerts to tenants and admins
+    @Value("${app.billing.timezone:Africa/Addis_Ababa}")
+    private String timezone;
+
+    /** Run daily at 00:00 in Addis Ababa time. */
+    @Scheduled(cron = "0 0 0 * * *", zone = "${app.billing.timezone:Africa/Addis_Ababa}")
+    public void processDailyBilling() {
+        LocalDate today = ZonedDateTime.now(ZoneId.of(timezone)).toLocalDate();
+        log.info("🏦 Billing scheduler started for {}", today);
+        int created = paymentService.generateMonthlyBills(today);
+        log.info("🏦 Billing scheduler finished: {} payments created", created);
     }
 }

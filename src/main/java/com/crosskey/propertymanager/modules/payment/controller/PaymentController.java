@@ -1,16 +1,24 @@
 package com.crosskey.propertymanager.modules.payment.controller;
 
-
-
+import com.crosskey.propertymanager.modules.auth.entity.User;
+import com.crosskey.propertymanager.modules.payment.dto.*;
+import com.crosskey.propertymanager.modules.payment.entity.Payment;
 import com.crosskey.propertymanager.modules.payment.service.PaymentService;
+import com.crosskey.propertymanager.shared.exception.BadRequestException;
+import com.crosskey.propertymanager.shared.exception.ResourceNotFoundException;
 import com.crosskey.propertymanager.shared.util.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.Map;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api")
@@ -18,55 +26,100 @@ import java.util.Map;
 public class PaymentController {
 
     private final PaymentService paymentService;
+    private final com.crosskey.propertymanager.repository.UserRepository userRepository;
 
-    // Tenant uploads receipt
+    private User currentUser(Authentication auth) {
+        UUID userId = (UUID) auth.getPrincipal();
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+    }
+
+    // ─── FR-013 — Tenant uploads receipt ───
     @PostMapping("/payments/{paymentId}/upload-receipt")
     @PreAuthorize("hasRole('TENANT')")
-    public ResponseEntity<ApiResponse<String>> uploadReceipt(
-            @PathVariable String paymentId,
+    public ResponseEntity<ApiResponse<PaymentResponse>> uploadReceipt(
+            Authentication auth,
+            @PathVariable UUID paymentId,
             @RequestParam("receipt") MultipartFile file,
             @RequestParam(required = false) String reference) {
-        return ResponseEntity.ok(ApiResponse.success("Receipt upload endpoint ready for payment: " + paymentId));
+        User me = currentUser(auth);
+        PaymentResponse result = paymentService.uploadReceipt(paymentId, me.getId(), file, reference);
+        return ResponseEntity.ok(ApiResponse.success("Receipt uploaded, awaiting verification", result));
     }
 
-    // Staff verifies payment
+    // ─── FR-014 — Staff verifies ───
     @PutMapping("/payments/{paymentId}/verify")
     @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> verifyPayment(@PathVariable String paymentId) {
-        return ResponseEntity.ok(ApiResponse.success("Payment verification endpoint ready - ID: " + paymentId));
+    public ResponseEntity<ApiResponse<PaymentResponse>> verifyPayment(
+            Authentication auth,
+            @PathVariable UUID paymentId,
+            @RequestBody(required = false) VerifyPaymentRequest request) {
+        User me = currentUser(auth);
+        java.math.BigDecimal amount = request != null ? request.getAmountPaid() : null;
+        PaymentResponse result = paymentService.verifyPayment(paymentId, me.getId(), amount);
+        return ResponseEntity.ok(ApiResponse.success("Payment verified", result));
     }
 
-    // Staff rejects payment
+    // ─── FR-014 — Staff rejects ───
     @PutMapping("/payments/{paymentId}/reject")
     @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> rejectPayment(
-            @PathVariable String paymentId,
-            @RequestBody Map<String, String> request) {
-        return ResponseEntity.ok(ApiResponse.success("Payment rejection endpoint ready - ID: " + paymentId));
+    public ResponseEntity<ApiResponse<PaymentResponse>> rejectPayment(
+            Authentication auth,
+            @PathVariable UUID paymentId,
+            @Valid @RequestBody RejectPaymentRequest request) {
+        User me = currentUser(auth);
+        PaymentResponse result = paymentService.rejectPayment(paymentId, me.getId(), request.getReason());
+        return ResponseEntity.ok(ApiResponse.success("Payment rejected", result));
     }
 
-    // Payment history for tenant (own)
+    // ─── FR-015 — Tenant history ───
     @GetMapping("/tenants/me/payments")
     @PreAuthorize("hasRole('TENANT')")
-    public ResponseEntity<ApiResponse<String>> getTenantPayments() {
-        return ResponseEntity.ok(ApiResponse.success("Tenant payment history endpoint ready"));
+    public ResponseEntity<ApiResponse<List<PaymentResponse>>> getTenantPayments(
+            Authentication auth,
+            @RequestParam(required = false) String status) {
+        User me = currentUser(auth);
+        List<PaymentResponse> payments = (status == null)
+                ? paymentService.getTenantPayments(me.getId())
+                : paymentService.getTenantPaymentsByStatus(
+                me.getId(), Payment.PaymentStatus.valueOf(status.toUpperCase()));
+        return ResponseEntity.ok(ApiResponse.success("Payments retrieved", payments));
     }
 
-    // Payment history for admin (per mall)
+    // ─── FR-015 — Staff: mall history ───
     @GetMapping("/malls/{mallId}/payments")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> getMallPayments(
-            @PathVariable String mallId,
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<List<PaymentResponse>>> getMallPayments(
+            @PathVariable UUID mallId,
             @RequestParam(required = false) String status,
-            @RequestParam(required = false) String startDate,
-            @RequestParam(required = false) String endDate) {
-        return ResponseEntity.ok(ApiResponse.success("Mall payment history endpoint ready for mall: " + mallId));
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate startDate,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate endDate) {
+        Payment.PaymentStatus statusEnum = status == null ? null
+                : Payment.PaymentStatus.valueOf(status.toUpperCase());
+        List<PaymentResponse> payments = paymentService.getMallPayments(mallId, statusEnum, startDate, endDate);
+        return ResponseEntity.ok(ApiResponse.success("Payments retrieved", payments));
     }
 
-    // Pending verifications for staff
+    // ─── FR-014 — Pending verifications ───
     @GetMapping("/malls/{mallId}/payments/pending")
-    @PreAuthorize("hasAnyRole('OWNER', 'MANAGER', 'RECEPTIONIST')")
-    public ResponseEntity<ApiResponse<String>> getPendingPayments(@PathVariable String mallId) {
-        return ResponseEntity.ok(ApiResponse.success("Pending payments endpoint ready for mall: " + mallId));
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<List<PaymentResponse>>> getPendingPayments(@PathVariable UUID mallId) {
+        List<PaymentResponse> pending = paymentService.getPendingVerifications(mallId);
+        return ResponseEntity.ok(ApiResponse.success("Pending payments retrieved", pending));
+    }
+
+    //Temporarly.........///////////...........//////////............///////////..........//////////
+    @PostMapping("/admin/billing/run")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<Integer>> triggerBilling() {
+        int created = paymentService.generateMonthlyBills(java.time.LocalDate.now());
+        return ResponseEntity.ok(ApiResponse.success("Billing run complete", created));
+    }
+
+    @PostMapping("/admin/overdue/run")
+    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    public ResponseEntity<ApiResponse<Integer>> triggerOverdue() {
+        int count = paymentService.markOverdue(java.time.LocalDate.now());
+        return ResponseEntity.ok(ApiResponse.success("Overdue run complete", count));
     }
 }
