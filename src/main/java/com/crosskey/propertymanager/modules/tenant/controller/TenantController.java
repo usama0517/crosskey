@@ -101,4 +101,31 @@ public class TenantController {
         List<LeaseResponse> leases = tenantService.getMyLeaseHistory(currentUserId(auth));
         return ResponseEntity.ok(ApiResponse.success("Lease history", leases));
     }
+
+    @GetMapping("/owner/leases")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<List<LeaseResponse>>> getAllOwnerLeases(
+            Authentication auth,
+            @RequestParam(required = false) UUID mallId,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) UUID tenantId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        UUID ownerId = (UUID) auth.getPrincipal();
+        List<LeaseResponse> leases = tenantService.getOwnerLeases(
+                ownerId, mallId, status, tenantId, page, size);
+        return ResponseEntity.ok(ApiResponse.success("Owner leases", leases));
+    }
+
+    @GetMapping("/owner/tenants")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<List<TenantSummary>>> getAllOwnerTenants(
+            Authentication auth,
+            @RequestParam(required = false) UUID mallId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        UUID ownerId = (UUID) auth.getPrincipal();
+        List<TenantSummary> tenants = tenantService.getOwnerTenants(ownerId, mallId, page, size);
+        return ResponseEntity.ok(ApiResponse.success("Owner tenants", tenants));
+    }
 }

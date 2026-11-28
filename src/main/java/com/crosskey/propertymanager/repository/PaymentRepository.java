@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
@@ -67,4 +68,14 @@ public interface PaymentRepository extends JpaRepository<Payment, UUID> {
     /** All PENDING for a lease (used to prevent duplicate billing). */
     @Query("SELECT p FROM Payment p WHERE p.leaseId = :leaseId AND p.status IN ('PENDING','OVERDUE')")
     List<Payment> findUnpaidByLease(@Param("leaseId") UUID leaseId);
+    boolean existsByLeaseIdIn(java.util.List<UUID> leaseIds);
+
+
+    @Query("SELECT COALESCE(SUM(p.amountPaid), 0) FROM Payment p WHERE p.status = 'VERIFIED'")
+    BigDecimal sumVerifiedRevenue();
+
+    @Query("SELECT COALESCE(SUM(p.amountDue), 0) FROM Payment p WHERE p.status IN ('PENDING','OVERDUE')")
+    BigDecimal sumPendingRevenue();
+
+    long countByStatus(Payment.PaymentStatus status);
 }

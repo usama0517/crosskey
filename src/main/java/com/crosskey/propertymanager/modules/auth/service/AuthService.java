@@ -112,9 +112,7 @@ public class AuthService {
 
         // Do NOT return tokens — user is not verified yet.
         return AuthResponse.builder()
-                .message("Registration successful. Check your "
-                        + (role == Role.OWNER ? "email" : "phone")
-                        + " for the verification code.")
+
                 .user(AuthResponse.UserDto.builder()
                         .id(user.getId().toString())
                         .email(user.getEmail())
@@ -418,6 +416,45 @@ public class AuthService {
         user = userRepository.save(user);
         log.info("✅ Google user created: email={}, role={}", email, role);
 
+        return generateAuthResponse(user);
+    }
+    @Transactional
+    public AuthResponse setStaffPassword(String token, String newPassword) {
+        String email;
+        try {
+            var claims = tokenProvider.parseClaims(token);
+            email = claims.get("email", String.class);
+            String pending = claims.get("role", String.class);
+            if (!"PENDING_STAFF_INVITATION".equals(pending)) {
+                throw new BadRequestException("Invalid invitation token");
+            }
+        } catch (BadRequestException e) {
+            throw e;
+        } catch (Exception e) {
+            throw new BadRequestException("Invitation token is invalid or expired");
+        }
+
+        if (email == null || email.isBlank()) {
+            throw new BadRequestException("Invitation token missing email");
+        }
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new BadRequestException("Invitation no longer valid"));
+
+        if (user.getPasswordHash() != null) {
+            throw new BadRequestException("Password already set. Please log in.");
+        }
+        if (!user.isActive()) {
+            throw new BadRequestException("Account is inactive. Contact your Owner.");
+        }
+
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.setVerified(true);
+        user.setVerificationCode(null);
+        user.setVerificationCodeExpiry(null);
+        userRepository.save(user);
+
+        log.info("✅ Staff password set for {}", email);
         return generateAuthResponse(user);
     }
 }

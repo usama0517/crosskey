@@ -90,4 +90,16 @@ public class JwtTokenProvider {
                 .parseSignedClaims(token)
                 .getPayload();
     }
+    public String generateStaffInvitationToken(String email) {
+        Date now = new Date();
+        Date expiry = new Date(now.getTime() + 24L * 60 * 60 * 1000);  // 24 hours
+        return Jwts.builder()
+                .subject(UUID.randomUUID().toString())
+                .claim("email", email)
+                .claim("role", "PENDING_STAFF_INVITATION")
+                .issuedAt(now)
+                .expiration(expiry)
+                .signWith(key)
+                .compact();
+    }
 }

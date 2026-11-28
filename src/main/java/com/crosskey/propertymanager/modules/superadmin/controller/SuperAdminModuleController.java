@@ -1,17 +1,16 @@
 package com.crosskey.propertymanager.modules.superadmin.controller;
 
-
-
+import com.crosskey.propertymanager.modules.superadmin.dto.*;
 import com.crosskey.propertymanager.modules.superadmin.service.SuperAdminService;
 import com.crosskey.propertymanager.shared.util.ApiResponse;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Map;
-
+import java.util.List;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -21,58 +20,43 @@ public class SuperAdminModuleController {
 
     private final SuperAdminService superAdminService;
 
-    // Platform statistics
+    // ─── FR-029 — Platform stats ───
     @GetMapping("/stats")
-    public ResponseEntity<ApiResponse<String>> getPlatformStats() {
-        return ResponseEntity.ok(ApiResponse.success("Platform statistics endpoint ready"));
+    public ResponseEntity<ApiResponse<PlatformStatsResponse>> getPlatformStats() {
+        return ResponseEntity.ok(ApiResponse.success("Platform stats",
+                superAdminService.getPlatformStats()));
     }
 
-    // List all owners
+    // ─── FR-028 — List owners ───
     @GetMapping("/owners")
-    public ResponseEntity<ApiResponse<String>> listAllOwners(
+    public ResponseEntity<ApiResponse<List<OwnerSummary>>> listOwners(
             @RequestParam(required = false) String status,
-            @RequestParam(required = false, defaultValue = "0") int page,
-            @RequestParam(required = false, defaultValue = "20") int size) {
-        return ResponseEntity.ok(ApiResponse.success("All owners list endpoint ready"));
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "20") int size) {
+        return ResponseEntity.ok(ApiResponse.success("Owners",
+                superAdminService.listOwners(status, page, size)));
     }
 
-    // Get owner details
+    // ─── FR-028 — Owner detail ───
     @GetMapping("/owners/{ownerId}")
-    public ResponseEntity<ApiResponse<String>> getOwnerDetails(@PathVariable String ownerId) {
-        return ResponseEntity.ok(ApiResponse.success("Owner details endpoint ready - ID: " + ownerId));
+    public ResponseEntity<ApiResponse<OwnerDetailResponse>> getOwner(@PathVariable UUID ownerId) {
+        return ResponseEntity.ok(ApiResponse.success("Owner",
+                superAdminService.getOwnerDetails(ownerId)));
     }
 
-    // Suspend/Activate owner
+    // ─── FR-028 — Suspend/activate ───
     @PutMapping("/owners/{ownerId}/status")
-    public ResponseEntity<ApiResponse<String>> toggleOwnerStatus(
-            @PathVariable String ownerId,
-            @RequestBody Map<String, Boolean> request) {
-        return ResponseEntity.ok(ApiResponse.success("Owner status toggle endpoint ready - ID: " + ownerId));
+    public ResponseEntity<ApiResponse<OwnerSummary>> toggleStatus(
+            @PathVariable UUID ownerId,
+            @Valid @RequestBody ToggleOwnerStatusRequest request) {
+        return ResponseEntity.ok(ApiResponse.success("Status updated",
+                superAdminService.toggleOwnerStatus(ownerId, request.getActive())));
     }
 
-    // Create owner manually
-    @PostMapping("/owners")
-    public ResponseEntity<ApiResponse<String>> createOwner(@RequestBody Map<String, Object> request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(ApiResponse.success("Owner creation endpoint ready"));
-    }
-
-    // List all malls (across all owners)
-    @GetMapping("/malls")
-    public ResponseEntity<ApiResponse<String>> listAllMalls(
-            @RequestParam(required = false, defaultValue = "0") int page,
-            @RequestParam(required = false, defaultValue = "20") int size) {
-        return ResponseEntity.ok(ApiResponse.success("All malls list endpoint ready"));
-    }
-
-    // System configuration
+    // ─── FR-030 — System config ───
     @GetMapping("/config")
-    public ResponseEntity<ApiResponse<String>> getSystemConfig() {
-        return ResponseEntity.ok(ApiResponse.success("System configuration endpoint ready"));
-    }
-
-    @PutMapping("/config")
-    public ResponseEntity<ApiResponse<String>> updateSystemConfig(@RequestBody Map<String, Object> request) {
-        return ResponseEntity.ok(ApiResponse.success("System configuration update endpoint ready"));
+    public ResponseEntity<ApiResponse<SystemConfigResponse>> getConfig() {
+        return ResponseEntity.ok(ApiResponse.success("System config",
+                superAdminService.getSystemConfig()));
     }
 }

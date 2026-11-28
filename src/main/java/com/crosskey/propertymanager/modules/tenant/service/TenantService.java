@@ -19,6 +19,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import com.crosskey.propertymanager.modules.property.entity.Mall;
 
 @Service
 @RequiredArgsConstructor
@@ -40,17 +41,26 @@ public class TenantService {
             throw new BadRequestException("Provide either phone or name to search");
         }
 
-        String phoneQ = phone == null ? "" : phone.trim();
-        String nameQ = name == null ? "" : name.trim();
+        List<User> matches;
 
-        List<User> matches = userRepository
-                .findByPhoneContainingIgnoreCaseOrFullNameContainingIgnoreCase(phoneQ, nameQ)
-                .stream()
+        // If only phone → search by phone
+        if ((phone != null && !phone.isBlank()) && (name == null || name.isBlank())) {
+            matches = userRepository.findByPhoneContainingIgnoreCase(phone.trim());
+        }
+        // If only name → search by name
+        else if ((name != null && !name.isBlank()) && (phone == null || phone.isBlank())) {
+            matches = userRepository.findByFullNameContainingIgnoreCase(name.trim());
+        }
+        // Both → combined search
+        else {
+            matches = userRepository.findByPhoneContainingIgnoreCaseOrFullNameContainingIgnoreCase(
+                    phone.trim(), name.trim());
+        }
+
+        // Filter TENANT role only
+        List<TenantSummary> summaries = matches.stream()
                 .filter(u -> u.getRole() == Role.TENANT)
                 .limit(20)
-                .toList();
-
-        List<TenantSummary> summaries = matches.stream()
                 .map(u -> TenantSummary.builder()
                         .id(u.getId())
                         .fullName(u.getFullName())
@@ -244,5 +254,88 @@ public class TenantService {
                 .isActive(lease.isActive())
                 .createdAt(lease.getCreatedAt())
                 .build();
+    }
+
+    @Transactional(readOnly = true)
+    public List<LeaseResponse> getOwnerLeases(
+            UUID ownerId, UUID mallId, String status, UUID tenantId, int page, int size) {
+
+        List<Mall> ownedMalls = mallRepository.findByOwnerId(ownerId);
+        if (ownedMalls.isEmpty()) return List.of();
+
+        List<UUID> mallIds = ownedMalls.stream().map(Mall::getId).toList();
+        if (mallId != null) {
+            if (!mallIds.contains(mallId)) {
+                throw new BadRequestException("You do not own this mall");
+            }
+            mallIds = List.of(mallId);
+        }
+
+        List<Lease> allLeases = new java.util.ArrayList<>();
+        for (UUID mid : mallIds) {
+            allLeases.addAll(leaseRepository.findByMallId(mid));
+        }
+
+        java.util.stream.Stream<Lease> stream = allLeases.stream();
+        if ("ACTIVE".equalsIgnoreCase(status)) {
+            stream = stream.filter(Lease::isActive);
+        } else if ("INACTIVE".equalsIgnoreCase(status)) {
+            stream = stream.filter(l -> !l.isActive());
+        }
+
+        if (tenantId != null) {
+            stream = stream.filter(l -> l.getTenantId().equals(tenantId));
+        }
+
+        int safeSize = Math.min(Math.max(size, 1), 100);
+        int safePage = Math.max(page, 0);
+
+        return stream
+                .skip((long) safePage * safeSize)
+                .limit(safeSize)
+                .map(this::toResponse)
+                .toList();
+    }
+    @Transactional(readOnly = true)
+    public List<TenantSummary> getOwnerTenants(UUID ownerId, UUID mallId, int page, int size) {
+        List<Mall> ownedMalls = mallRepository.findByOwnerId(ownerId);
+        if (ownedMalls.isEmpty()) return List.of();
+
+        List<UUID> mallIds = ownedMalls.stream().map(Mall::getId).toList();
+        if (mallId != null) {
+            if (!mallIds.contains(mallId)) {
+                throw new BadRequestException("You do not own this mall");
+            }
+            mallIds = List.of(mallId);
+        }
+
+        // Get all active leases → extract unique tenant IDs
+        java.util.Set<UUID> tenantIds = new java.util.HashSet<>();
+        for (UUID mid : mallIds) {
+            for (Lease lease : leaseRepository.findActiveByMallId(mid)) {
+                tenantIds.add(lease.getTenantId());
+            }
+        }
+
+        // Fetch tenant users
+        List<TenantSummary> summaries = new java.util.ArrayList<>();
+        for (UUID tid : tenantIds) {
+            userRepository.findById(tid).ifPresent(u -> summaries.add(
+                    TenantSummary.builder()
+                            .id(u.getId())
+                            .fullName(u.getFullName())
+                            .phone(u.getPhone())
+                            .email(u.getEmail())
+                            .build()
+            ));
+        }
+
+        int safeSize = Math.min(Math.max(size, 1), 100);
+        int safePage = Math.max(page, 0);
+
+        return summaries.stream()
+                .skip((long) safePage * safeSize)
+                .limit(safeSize)
+                .toList();
     }
 }

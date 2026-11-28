@@ -1,5 +1,7 @@
 package com.crosskey.propertymanager.shared.security;
 
+import com.crosskey.propertymanager.modules.auth.entity.User;
+import com.crosskey.propertymanager.repository.UserRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -21,7 +23,7 @@ import java.util.UUID;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtTokenProvider tokenProvider;
-
+    private final UserRepository userRepository;
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
@@ -35,13 +37,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             // These are short-lived tokens issued during Google OAuth signup.
             // They are NOT valid bearer tokens — they only authorize the
             // /api/auth/oauth/google/complete endpoint.
-            if ("PENDING_GOOGLE_REGISTRATION".equals(role)) {
+            if ("PENDING_GOOGLE_REGISTRATION".equals(role) ||
+                    "PENDING_STAFF_INVITATION".equals(role)) {
                 filterChain.doFilter(request, response);
                 return;
             }
             // ────────────────────────────────────────────────────────────
 
             UUID userId = tokenProvider.getUserIdFromToken(token);
+            // NEW — reject if user is inactive
+            User user = userRepository.findById(userId).orElse(null);
+            if (user == null || !user.isActive()) {
+                filterChain.doFilter(request, response);
+                return;   // no authentication set → 401 from security config
+            }
 
             UsernamePasswordAuthenticationToken authentication =
                     new UsernamePasswordAuthenticationToken(

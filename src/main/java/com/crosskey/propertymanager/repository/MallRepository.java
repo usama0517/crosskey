@@ -13,4 +13,6 @@ public interface MallRepository extends JpaRepository<Mall, UUID> {
     Optional<Mall> findByIdAndOwnerId(UUID id, UUID ownerId);
     long countByOwnerId(UUID ownerId);
     boolean existsByIdAndOwnerId(UUID id, UUID ownerId);
+
+
 }

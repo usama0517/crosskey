@@ -11,4 +11,5 @@ public interface FloorRepository extends JpaRepository<Floor, UUID> {
     List<Floor> findByMallIdOrderByOrderIndex(UUID mallId);
     long countByMallId(UUID mallId);
     List<Floor> findByMallId(UUID mallId);
+    boolean existsByMallIdAndNameIgnoreCase(UUID mallId, String name);
 }

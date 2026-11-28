@@ -33,9 +33,7 @@ public class Floor {
     @Builder.Default
     private int orderIndex = 0;
 
-    @OneToMany(mappedBy = "floorId", cascade = CascadeType.ALL, orphanRemoval = true)
-    @Builder.Default
-    private List<Room> rooms = new ArrayList<>();
+
 
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;

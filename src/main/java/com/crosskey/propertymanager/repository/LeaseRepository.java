@@ -40,4 +40,6 @@ public interface LeaseRepository extends JpaRepository<Lease, UUID> {
             "(SELECT r.id FROM Room r WHERE r.floorId IN " +
             "(SELECT f.id FROM Floor f WHERE f.mallId = :mallId))")
     long countActiveByMallId(@Param("mallId") UUID mallId);
+
+    long countByIsActiveTrue();
 }

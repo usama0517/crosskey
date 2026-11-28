@@ -31,6 +31,7 @@ public class PropertyService {
     private final RoomRepository roomRepository;
     private final LeaseRepository leaseRepository;
     private final MallAssignmentRepository mallAssignmentRepository;
+    private final PaymentRepository paymentRepository;
 
     // ==================== MALL OPERATIONS ====================
 
@@ -103,7 +104,12 @@ public class PropertyService {
     }
 
     public void deleteMall(UUID mallId, UUID userId) {
+        long floorCount = floorRepository.findByMallIdOrderByOrderIndex(mallId).size();
+        if (floorCount > 0) {
+            throw new BadRequestException("Cannot delete mall with floors. Delete all floors first.");
+        }
         Mall mall = findMallById(mallId);
+        // Check for floors (rooms would cascade)
 
         // Only Owner can delete
         if (!mall.getOwnerId().equals(userId)) {
@@ -140,7 +146,77 @@ public class PropertyService {
         floor = floorRepository.save(floor);
         return mapToFloorResponse(floor);
     }
+    @Transactional
+    public List<FloorResponse> addFloorsBulk(UUID mallId, AddFloorsBulkRequest request,
+                                             UUID userId, String role) {
+        Mall mall = findMallById(mallId);
+        validateMallAccess(mall, userId, role);
 
+        // Determine starting order index
+        int startIndex = request.getStartOrderIndex() != null
+                ? request.getStartOrderIndex()
+                : floorRepository.findByMallIdOrderByOrderIndex(mallId)
+                .stream()
+                .mapToInt(Floor::getOrderIndex)
+                .max()
+                .orElse(0) + 1;
+
+        Double pricePerSqm = request.getPricePerSqm() != null
+                ? request.getPricePerSqm()
+                : mall.getDefaultPricePerSqm();
+
+        List<Floor> created = new java.util.ArrayList<>();
+
+        // Option A: explicit names
+        if (request.getFloorNames() != null && !request.getFloorNames().isEmpty()) {
+            if (request.getNumberOfFloors() != null) {
+                throw new BadRequestException("Cannot specify both floorNames and numberOfFloors");
+            }
+            for (int i = 0; i < request.getFloorNames().size(); i++) {
+                String name = request.getFloorNames().get(i);
+                if (name == null || name.isBlank()) {
+                    throw new BadRequestException("Floor name cannot be blank");
+                }
+                if (floorRepository.existsByMallIdAndNameIgnoreCase(mallId, name)) {
+                    throw new BadRequestException("Floor already exists: " + name);
+                }
+                Floor floor = Floor.builder()
+                        .mallId(mallId)
+                        .name(name)
+                        .orderIndex(startIndex + i)
+                        .pricePerSqm(pricePerSqm)
+                        .build();
+                created.add(floorRepository.save(floor));
+            }
+        }
+        // Option B: auto-generate
+        else if (request.getNumberOfFloors() != null) {
+            String prefix = request.getNamingPrefix() != null && !request.getNamingPrefix().isBlank()
+                    ? request.getNamingPrefix()
+                    : "Floor";
+            for (int i = 0; i < request.getNumberOfFloors(); i++) {
+                String name = prefix + " " + (startIndex + i);
+                int suffix = 0;
+                String finalName = name;
+                while (floorRepository.existsByMallIdAndNameIgnoreCase(mallId, finalName)) {
+                    suffix++;
+                    finalName = name + " (" + suffix + ")";
+                }
+                Floor floor = Floor.builder()
+                        .mallId(mallId)
+                        .name(finalName)
+                        .orderIndex(startIndex + i)
+                        .pricePerSqm(pricePerSqm)
+                        .build();
+                created.add(floorRepository.save(floor));
+            }
+        } else {
+            throw new BadRequestException("Provide either numberOfFloors or floorNames");
+        }
+
+        log.info("Bulk created {} floors for mall {}", created.size(), mallId);
+        return created.stream().map(this::mapToFloorResponse).collect(Collectors.toList());
+    }
     public List<FloorResponse> getFloors(UUID mallId, UUID userId, String role) {
         Mall mall = findMallById(mallId);
         validateMallAccess(mall, userId, role);
@@ -162,6 +238,9 @@ public class PropertyService {
 
         floor.setName(request.getName());
         floor.setOrderIndex(request.getOrderIndex());
+        if (request.getPricePerSqm() != null) {
+            floor.setPricePerSqm(request.getPricePerSqm());
+        }
         floor = floorRepository.save(floor);
         return mapToFloorResponse(floor);
     }
@@ -290,6 +369,7 @@ public class PropertyService {
         return mapToRoomResponse(room);
     }
     public void deleteRoom(UUID mallId, UUID roomId, UUID userId, String role) {
+
         Mall mall = findMallById(mallId);
         validateMallAccess(mall, userId, role);
 
@@ -301,13 +381,10 @@ public class PropertyService {
         }
 
         // Check for payment history
-        boolean hasPayments = leaseRepository.findByRoomId(roomId)
-                .stream()
-                .anyMatch(lease -> !leaseRepository.findById(lease.getId()).isEmpty());
-
-        if (hasPayments) {
-            throw new BadRequestException("Cannot delete room with payment history. Mark as MAINTENANCE instead.");
-        }
+        List<UUID> leaseIds = leaseRepository.findByRoomId(roomId).stream()
+                .map(Lease::getId)
+                .collect(Collectors.toList());
+        boolean hasPayments = !leaseIds.isEmpty() && paymentRepository.existsByLeaseIdIn(leaseIds);
 
         roomRepository.delete(room);
         log.info("Room deleted: {}", roomId);
@@ -315,7 +392,7 @@ public class PropertyService {
 
     // ==================== FINANCIAL REPORTS ====================
 
-    public Object getFinancialReport(UUID mallId, UUID userId, String role) {
+    public FinancialReportResponse getFinancialReport(UUID mallId, UUID userId, String role) {
         Mall mall = findMallById(mallId);
         validateMallAccess(mall, userId, role);
 
@@ -324,14 +401,14 @@ public class PropertyService {
         long vacantRooms = roomRepository.countByMallIdAndStatus(mallId, RoomStatus.AVAILABLE);
         long maintenanceRooms = roomRepository.countByMallIdAndStatus(mallId, RoomStatus.MAINTENANCE);
 
-        return java.util.Map.of(
-                "mallName", mall.getName(),
-                "totalRooms", totalRooms,
-                "occupiedRooms", occupiedRooms,
-                "vacantRooms", vacantRooms,
-                "maintenanceRooms", maintenanceRooms,
-                "occupancyRate", totalRooms > 0 ? (double) occupiedRooms / totalRooms * 100 : 0
-        );
+        return FinancialReportResponse.builder()
+                .mallName(mall.getName())
+                .totalRooms(totalRooms)
+                .occupiedRooms(occupiedRooms)
+                .vacantRooms(vacantRooms)
+                .maintenanceRooms(maintenanceRooms)
+                .occupancyRate(totalRooms > 0 ? (double) occupiedRooms / totalRooms * 100 : 0)
+                .build();
     }
 
     // ==================== PRIVATE HELPERS ====================

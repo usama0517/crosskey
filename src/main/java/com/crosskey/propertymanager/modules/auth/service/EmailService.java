@@ -25,6 +25,9 @@ public class EmailService {
     @Value("${app.base-url:http://localhost:8080}")
     private String baseUrl;
 
+    @Value("${app.frontend-url:http://localhost:3000}")
+    private String frontendUrl;
+
     // ─────────────────────────────────────────────
     // 1. Verification email (plain text)
     // ─────────────────────────────────────────────
@@ -279,6 +282,44 @@ public class EmailService {
         } catch (Exception e) {
             log.error("❌ Failed to send password reset email to {}: {}", to, e.getMessage(), e);
             throw new RuntimeException("Failed to send password reset email", e);
+        }
+    }
+    @Async
+    public void sendStaffInvitationEmail(String to, String recipientName,
+                                         String role, String invitationToken) {
+        // NEW — points to frontend route
+        String setPasswordLink = frontendUrl + "/set-password?token=" + invitationToken;
+        String subject = "You've been invited to Akeray as " + role;
+
+        String body = """
+            Hi %s,
+
+            You have been invited to join Akeray as a %s.
+
+            Click the link below to set your password and activate your account:
+
+            %s
+
+            Alternatively, you can sign in with Google using this email address — your account
+            will be linked automatically.
+
+            If you weren't expecting this, you can ignore this email.
+
+            — The Crosskey Team
+            """.formatted(recipientName, role, setPasswordLink);
+
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom(fromAddress);
+            message.setTo(to);
+            message.setSubject(subject);
+            message.setText(body);
+            mailSender.send(message);
+            log.info("📧 Staff invitation email sent to {} (role: {})", to, role);
+            log.info("🔗 Set-password link: {}", setPasswordLink);
+        } catch (Exception e) {
+            log.error("❌ Failed to send invitation to {}: {}", to, e.getMessage(), e);
+            throw new RuntimeException("Failed to send invitation email", e);
         }
     }
 }

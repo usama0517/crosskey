@@ -23,7 +23,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
-
+import com.crosskey.propertymanager.modules.property.entity.Mall;
 @Service
 @RequiredArgsConstructor
 @Slf4j
@@ -37,6 +37,7 @@ public class PaymentService {
     private final UserRepository userRepository;
     private final NotificationService notificationService;
     private final FileStorageService fileStorageService;
+    private final MallAssignmentRepository mallAssignmentRepository;
 
     // ────────────────────────────────────────────────────────
     // FR-013 — Tenant uploads receipt
@@ -76,6 +77,7 @@ public class PaymentService {
     // ────────────────────────────────────────────────────────
     @Transactional
     public PaymentResponse verifyPayment(UUID paymentId, UUID staffId, BigDecimal amountPaid) {
+        assertStaffBelongsToMall(staffId, paymentId);
         Payment payment = paymentRepository.findById(paymentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Payment not found"));
 
@@ -115,6 +117,7 @@ public class PaymentService {
     // ────────────────────────────────────────────────────────
     @Transactional
     public PaymentResponse rejectPayment(UUID paymentId, UUID staffId, String reason) {
+        assertStaffBelongsToMall(staffId, paymentId);
         Payment payment = paymentRepository.findById(paymentId)
                 .orElseThrow(() -> new ResourceNotFoundException("Payment not found"));
 
@@ -294,4 +297,109 @@ public class PaymentService {
                 .createdAt(p.getCreatedAt())
                 .build();
     }
+    private void assertStaffBelongsToMall(UUID staffId, UUID paymentId) {
+        Payment payment = paymentRepository.findById(paymentId)
+                .orElseThrow(() -> new ResourceNotFoundException("Payment not found"));
+        Lease lease = leaseRepository.findById(payment.getLeaseId())
+                .orElseThrow(() -> new ResourceNotFoundException("Lease not found"));
+        Room room = roomRepository.findById(lease.getRoomId())
+                .orElseThrow(() -> new ResourceNotFoundException("Room not found"));
+        Floor floor = floorRepository.findById(room.getFloorId())
+                .orElseThrow(() -> new ResourceNotFoundException("Floor not found"));
+        UUID mallId = floor.getMallId();
+
+        User staff = userRepository.findById(staffId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        boolean allowed;
+        if (staff.getRole() == com.crosskey.propertymanager.modules.auth.entity.Role.OWNER) {
+            allowed = mallRepository.existsByIdAndOwnerId(mallId, staffId);
+        } else {
+            allowed = mallAssignmentRepository.existsByUserIdAndMallId(staffId, mallId);
+        }
+
+        if (!allowed) {
+            throw new BadRequestException("You do not have access to this payment's mall");
+        }
+    }
+
+    @Transactional(readOnly = true)
+    public List<PaymentResponse> getOwnerPayments(
+            UUID ownerId, UUID mallId, String status, UUID tenantId, int page, int size) {
+
+        List<Mall> ownedMalls = mallRepository.findByOwnerId(ownerId);
+        if (ownedMalls.isEmpty()) return List.of();
+
+        List<UUID> mallIds = ownedMalls.stream().map(Mall::getId).toList();
+        if (mallId != null) {
+            if (!mallIds.contains(mallId)) {
+                throw new BadRequestException("You do not own this mall");
+            }
+            mallIds = List.of(mallId);
+        }
+
+        List<Payment> allPayments = new java.util.ArrayList<>();
+        for (UUID mid : mallIds) {
+            allPayments.addAll(paymentRepository.findByMallId(mid));
+        }
+
+        java.util.stream.Stream<Payment> stream = allPayments.stream();
+        if (status != null && !status.isBlank()) {
+            PaymentStatus st = PaymentStatus.valueOf(status.toUpperCase());
+            stream = stream.filter(p -> p.getStatus() == st);
+        }
+
+        if (tenantId != null) {
+            stream = stream.filter(p -> {
+                Lease lease = leaseRepository.findById(p.getLeaseId()).orElse(null);
+                return lease != null && lease.getTenantId().equals(tenantId);
+            });
+        }
+
+        int safeSize = Math.min(Math.max(size, 1), 100);
+        int safePage = Math.max(page, 0);
+
+        return stream
+                .skip((long) safePage * safeSize)
+                .limit(safeSize)
+                .map(this::toResponse)
+                .toList();
+    }
+    @Transactional
+    public int generateMonthlyBillsForOwner(UUID ownerId, LocalDate today) {
+        List<Mall> ownerMalls = mallRepository.findByOwnerId(ownerId);
+        List<UUID> mallIds = ownerMalls.stream().map(Mall::getId).toList();
+
+        List<Lease> ownerLeases = new java.util.ArrayList<>();
+        for (UUID mallId : mallIds) {
+            ownerLeases.addAll(leaseRepository.findActiveByMallId(mallId));
+        }
+
+        int created = 0;
+        for (Lease lease : ownerLeases) {
+            if (lease.getStartDate().isAfter(today)) continue;
+
+            LocalDate dueDate = computeDueDate(today, lease.getRentDueDay());
+            if (paymentRepository.existsByLeaseIdAndDueDate(lease.getId(), dueDate)) continue;
+
+            Payment payment = Payment.builder()
+                    .leaseId(lease.getId())
+                    .dueDate(dueDate)
+                    .amountDue(BigDecimal.valueOf(lease.getMonthlyRent()))
+                    .status(PaymentStatus.PENDING)
+                    .build();
+            paymentRepository.save(payment);
+            created++;
+
+            notificationService.createNotification(
+                    lease.getTenantId(),
+                    Notification.NotificationType.RENT_DUE_REMINDER,
+                    "New rent bill: " + lease.getMonthlyRent() + " for "
+                            + roomLabel(lease.getRoomId()) + " due on " + dueDate
+            );
+        }
+        log.info("Owner billing run complete: {} new payments for owner {}", created, ownerId);
+        return created;
+    }
+
 }

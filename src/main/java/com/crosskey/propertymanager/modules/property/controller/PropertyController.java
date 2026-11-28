@@ -195,11 +195,23 @@ public class PropertyController {
 
     @GetMapping("/{mallId}/reports")
     @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
-    public ResponseEntity<ApiResponse<Object>> getFinancialReport(
+    public ResponseEntity<ApiResponse<FinancialReportResponse>> getFinancialReport(
             Authentication authentication,
             @PathVariable UUID mallId) {
         User user = currentUser(authentication);
-        Object report = propertyService.getFinancialReport(mallId, user.getId(), user.getRole().name());
+        FinancialReportResponse report = propertyService.getFinancialReport(mallId, user.getId(), user.getRole().name());
         return ResponseEntity.ok(ApiResponse.success("Report retrieved", report));
+    }
+    @PostMapping("/{mallId}/floors/bulk")
+    @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
+    public ResponseEntity<ApiResponse<List<FloorResponse>>> addFloorsBulk(
+            Authentication authentication,
+            @PathVariable UUID mallId,
+            @Valid @RequestBody AddFloorsBulkRequest request) {
+        User user = currentUser(authentication);
+        List<FloorResponse> floors = propertyService.addFloorsBulk(
+                mallId, request, user.getId(), user.getRole().name());
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.success("Floors created", floors));
     }
 }

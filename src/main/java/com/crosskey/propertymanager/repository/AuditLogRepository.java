@@ -12,4 +12,7 @@ public interface AuditLogRepository extends JpaRepository<AuditLog, UUID> {
     List<AuditLog> findByActorIdOrderByTimestampDesc(UUID actorId);
     List<AuditLog> findByTargetTypeAndTargetId(String targetType, UUID targetId);
     List<AuditLog> findByTimestampBetween(LocalDateTime start, LocalDateTime end);
+    List<AuditLog> findAllByOrderByTimestampDesc();
+    List<AuditLog> findByActorIdInOrderByTimestampDesc(List<UUID> actorIds);
+
 }

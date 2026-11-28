@@ -9,6 +9,7 @@ import com.crosskey.propertymanager.shared.exception.ResourceNotFoundException;
 import com.crosskey.propertymanager.shared.util.ApiResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.context.annotation.Profile;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -108,18 +109,44 @@ public class PaymentController {
         return ResponseEntity.ok(ApiResponse.success("Pending payments retrieved", pending));
     }
 
-    //Temporarly.........///////////...........//////////............///////////..........//////////
+    // ─── Billing trigger (manual, for dev/testing) ───
+    @Profile("!prod")
     @PostMapping("/admin/billing/run")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
-    public ResponseEntity<ApiResponse<Integer>> triggerBilling() {
-        int created = paymentService.generateMonthlyBills(java.time.LocalDate.now());
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'OWNER')")
+    public ResponseEntity<ApiResponse<Integer>> triggerBilling(Authentication auth) {
+        UUID callerId = (UUID) auth.getPrincipal();
+        User caller = userRepository.findById(callerId)
+                .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+
+        int created;
+        if (caller.getRole() == com.crosskey.propertymanager.modules.auth.entity.Role.SUPER_ADMIN) {
+            created = paymentService.generateMonthlyBills(java.time.LocalDate.now());
+        } else {
+            created = paymentService.generateMonthlyBillsForOwner(callerId, java.time.LocalDate.now());
+        }
         return ResponseEntity.ok(ApiResponse.success("Billing run complete", created));
     }
 
+    // ─── Overdue trigger (manual, for dev/testing) ───
+    @Profile("!prod")
     @PostMapping("/admin/overdue/run")
-    @PreAuthorize("hasRole('SUPER_ADMIN')")
+    @PreAuthorize("hasAnyRole('SUPER_ADMIN', 'OWNER')")
     public ResponseEntity<ApiResponse<Integer>> triggerOverdue() {
         int count = paymentService.markOverdue(java.time.LocalDate.now());
         return ResponseEntity.ok(ApiResponse.success("Overdue run complete", count));
+    }
+    @GetMapping("/owner/payments")
+    @PreAuthorize("hasRole('OWNER')")
+    public ResponseEntity<ApiResponse<List<PaymentResponse>>> getAllOwnerPayments(
+            Authentication auth,
+            @RequestParam(required = false) UUID mallId,
+            @RequestParam(required = false) String status,
+            @RequestParam(required = false) UUID tenantId,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "50") int size) {
+        UUID ownerId = (UUID) auth.getPrincipal();
+        List<PaymentResponse> payments = paymentService.getOwnerPayments(
+                ownerId, mallId, status, tenantId, page, size);
+        return ResponseEntity.ok(ApiResponse.success("Owner payments", payments));
     }
 }

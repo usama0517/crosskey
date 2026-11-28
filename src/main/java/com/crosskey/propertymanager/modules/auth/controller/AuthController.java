@@ -20,6 +20,7 @@ import com.crosskey.propertymanager.modules.auth.dto.CompleteGoogleRegistrationR
 import com.crosskey.propertymanager.modules.auth.oauth.GoogleOAuthService;
 import com.crosskey.propertymanager.modules.auth.oauth.GoogleUserInfo;
 import com.crosskey.propertymanager.shared.exception.BadRequestException;
+import com.crosskey.propertymanager.modules.auth.dto.SetStaffPasswordRequest;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -112,5 +113,13 @@ public class AuthController {
                 request.getPhone(),
                 null);                        // fullName — pulled from registration_token claims if needed
         return ResponseEntity.ok(ApiResponse.success("Registration complete", response));
+    }
+    @PostMapping("/staff/set-password")
+    public ResponseEntity<ApiResponse<AuthResponse>> setStaffPassword(
+            @Valid @RequestBody SetStaffPasswordRequest request) {
+        AuthResponse authResponse = authService.setStaffPassword(
+                request.getToken(), request.getNewPassword());
+        return ResponseEntity.ok(ApiResponse.success(
+                "Password set successfully. You are now logged in.", authResponse));
     }
 }
