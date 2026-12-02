@@ -50,6 +50,7 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui/**").permitAll()
                         .requestMatchers("/swagger-ui.html").permitAll()
                         .requestMatchers("/api/public/wake-up").permitAll()
+                        .requestMatchers("/api/auth/resend-verification").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex

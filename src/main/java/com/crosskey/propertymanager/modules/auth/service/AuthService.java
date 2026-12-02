@@ -494,4 +494,67 @@ public class AuthService {
         log.info("✅ Staff password set for {}", email);
         return generateAuthResponse(user);
     }
+
+    @Transactional
+    public void resendVerification(String email, String phone) {
+        // ─── 1. Validate: at least one identifier ───────
+        boolean hasEmail = email != null && !email.isBlank();
+        boolean hasPhone = phone != null && !phone.isBlank();
+        if (!hasEmail && !hasPhone) {
+            throw new BadRequestException("Provide email or phone to resend verification");
+        }
+
+        // ─── 2. Find user ──────────────────────────────
+        User user;
+        if (hasEmail) {
+            user = userRepository.findByEmail(email.trim())
+                    .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+            // Verify the provided phone (if any) matches
+            if (hasPhone && user.getPhone() != null && !user.getPhone().equals(phone.trim())) {
+                throw new BadRequestException("Email and phone do not match the same account");
+            }
+        } else {
+            user = userRepository.findByPhone(phone.trim())
+                    .orElseThrow(() -> new ResourceNotFoundException("User not found"));
+        }
+
+        // ─── 3. Already verified? ──────────────────────
+        if (user.isVerified()) {
+            throw new BadRequestException("Account is already verified. Please log in.");
+        }
+
+        // ─── 4. Rate limit — 3 per 10 minutes per user ──
+        String rateLimitKey = "resend-verification:" + user.getId();
+        if (!rateLimitService.isAllowed(rateLimitKey, 3, 600)) {   // 3 attempts / 10 min
+            long retryAfter = rateLimitService.retryAfterSeconds(rateLimitKey);
+            throw new RateLimitExceededException(
+                    "Too many verification code requests. Try again in "
+                            + (retryAfter / 60 + 1) + " minutes.",
+                    retryAfter);
+        }
+
+        // ─── 5. Generate new code (invalidates old one) ─
+        String code = String.format("%06d", random.nextInt(1_000_000));
+        user.setVerificationCode(code);
+        user.setVerificationCodeExpiry(LocalDateTime.now().plusMinutes(codeExpirationMinutes));
+        userRepository.save(user);
+
+        // ─── 6. Send via all available channels ─────────
+        boolean sent = false;
+        if (user.getEmail() != null && !user.getEmail().isBlank()) {
+            emailService.sendVerificationCodeEmail(user.getEmail(), code, codeExpirationMinutes);
+            sent = true;
+        }
+        if (user.getPhone() != null && !user.getPhone().isBlank()) {
+            log.info("📱 Resent phone verification code for {}: {}", user.getPhone(), code);
+            // TODO: replace with real SMS service (Africa's Talking, etc.)
+            sent = true;
+        }
+
+        if (!sent) {
+            throw new BadRequestException("User has no valid email or phone for verification");
+        }
+
+        log.info("Verification code resent to user {}", user.getId());
+    }
 }

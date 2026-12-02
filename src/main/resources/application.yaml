@@ -46,7 +46,7 @@ app:
     access-token-expiration: 900000
     refresh-token-expiration: 604800000
   verification:
-    code-expiration-minutes: 5
+    code-expiration-minutes: 2
     email-link-expiration-hours: 24
     demo-user-email: ${APP_DEMO_USER_EMAIL:demo@akeray.com}
     demo-user-password: ${APP_DEMO_USER_PASSWORD:demo123}

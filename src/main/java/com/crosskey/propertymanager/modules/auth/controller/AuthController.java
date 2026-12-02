@@ -122,4 +122,10 @@ public class AuthController {
         return ResponseEntity.ok(ApiResponse.success(
                 "Password set successfully. You are now logged in.", authResponse));
     }
+    @PostMapping("/resend-verification")
+    public ResponseEntity<ApiResponse<Void>> resendVerification(
+            @RequestBody ResendVerificationRequest request) {
+        authService.resendVerification(request.getEmail(), request.getPhone());
+        return ResponseEntity.ok(ApiResponse.success("Verification code resent"));
+    }
 }
