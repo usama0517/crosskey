@@ -69,22 +69,39 @@ public class AuthService {
     // ─────────────────────────────────────────────
     @Transactional
     public AuthResponse register(RegisterRequest request) {
-        String key = "register:" + request.getEmail().toLowerCase();
-        if (!rateLimitService.isAllowed(key, 5, 3600)) {  // 5 attempts / hour
-            long retry = rateLimitService.retryAfterSeconds(key);
-            throw new RateLimitExceededException(
-                    "Too many registration attempts. Try again later.",
-                    retry);
+        // ─── 1. Determine role ──────────────────────────────
+        Role role;
+        if (request.getRole() != null && request.getRole().equalsIgnoreCase("TENANT")) {
+            role = Role.TENANT;
+        } else {
+            role = Role.OWNER;
         }
-        if (userRepository.findByEmail(request.getEmail()).isPresent()) {
+
+        // ─── 2. Validate email/phone based on role ──────────
+        if (role == Role.OWNER) {
+            if (request.getEmail() == null || request.getEmail().isBlank()) {
+                throw new BadRequestException("Email is required for owner registration");
+            }
+        } else {
+            // TENANT: at least one of email or phone must be present
+            boolean hasEmail = request.getEmail() != null && !request.getEmail().isBlank();
+            boolean hasPhone = request.getPhone() != null && !request.getPhone().isBlank();
+            if (!hasEmail && !hasPhone) {
+                throw new BadRequestException("Tenant must provide email or phone number");
+            }
+        }
+
+        // ─── 3. Duplicate checks ─────────────────────────────
+        if (request.getEmail() != null && !request.getEmail().isBlank()
+                && userRepository.findByEmail(request.getEmail()).isPresent()) {
             throw new BadRequestException("Email already registered");
         }
+        if (request.getPhone() != null && !request.getPhone().isBlank()
+                && userRepository.findByPhone(request.getPhone()).isPresent()) {
+            throw new BadRequestException("Phone already registered");
+        }
 
-        Role role = (request.getRole() != null
-                && request.getRole().equalsIgnoreCase("TENANT"))
-                ? Role.TENANT
-                : Role.OWNER;
-
+        // ─── 4. Create user ──────────────────────────────────
         User user = User.builder()
                 .email(request.getEmail())
                 .phone(request.getPhone())
@@ -92,27 +109,48 @@ public class AuthService {
                 .fullName(request.getFullName())
                 .role(role)
                 .isVerified(false)
+                .authProvider("LOCAL")
                 .build();
 
+        // ─── 5. Generate a verification code ─────────────────
         String code = String.format("%06d", random.nextInt(1_000_000));
         user.setVerificationCode(code);
         user.setVerificationCodeExpiry(LocalDateTime.now().plusMinutes(codeExpirationMinutes));
 
-        user = userRepository.save(user);   // commit code in same transaction
+        user = userRepository.save(user);
 
-        // Send AFTER save, synchronously here (emailService is @Async internally,
-        // so it won't block; but it will read the committed row because the
-        // @Transactional method is still open — the row exists).
+        // ─── 6. Send verification via available channels ─────
         if (role == Role.OWNER) {
+            // Owner: email only
             emailService.sendVerificationCodeEmail(user.getEmail(), code, codeExpirationMinutes);
-        } else if (role == Role.TENANT && user.getPhone() != null) {
-            log.info("📱 Phone verification code for {}: {}", user.getPhone(), code);
-            // TODO: swap for SmsService.send(user.getPhone(), code)
+        } else if (role == Role.TENANT) {
+            // Tenant: send to BOTH email and phone (whichever they provided)
+            if (user.getEmail() != null && !user.getEmail().isBlank()) {
+                emailService.sendVerificationCodeEmail(user.getEmail(), code, codeExpirationMinutes);
+            }
+            if (user.getPhone() != null && !user.getPhone().isBlank()) {
+                log.info("📱 Phone verification code for {}: {}", user.getPhone(), code);
+                // TODO: swap for real SmsService when integrated
+            }
         }
 
-        // Do NOT return tokens — user is not verified yet.
-        return AuthResponse.builder()
+        // ─── 7. Return response ──────────────────────────────
+        String verificationMessage;
+        if (role == Role.OWNER) {
+            verificationMessage = "Registration successful. Check your email for the verification code.";
+        } else {
+            boolean hasEmail = user.getEmail() != null && !user.getEmail().isBlank();
+            boolean hasPhone = user.getPhone() != null && !user.getPhone().isBlank();
+            if (hasEmail && hasPhone) {
+                verificationMessage = "Registration successful. Check your email OR phone for the verification code.";
+            } else if (hasEmail) {
+                verificationMessage = "Registration successful. Check your email for the verification code.";
+            } else {
+                verificationMessage = "Registration successful. Check your phone for the verification code.";
+            }
+        }
 
+        return AuthResponse.builder()
                 .user(AuthResponse.UserDto.builder()
                         .id(user.getId().toString())
                         .email(user.getEmail())
@@ -122,7 +160,6 @@ public class AuthService {
                         .build())
                 .build();
     }
-
     // ─────────────────────────────────────────────
     // LOGIN
     // ─────────────────────────────────────────────

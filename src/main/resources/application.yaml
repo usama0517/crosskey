@@ -26,9 +26,9 @@ spring:
 
   mail:
       host: smtp.gmail.com
-      port: 465
-      username: Crosskeymanager@gmail.com
-      password: ndfeigbevtrdewtn
+      port: ${SPRING_MAIL_PORT:587}
+      username: ${SPRING_MAIL_USERNAME:}
+      password: ${SPRING_MAIL_PASSWORD:}
       properties:
         mail:
           smtp:
@@ -54,7 +54,7 @@ app:
     method: ${APP_EMAIL_METHOD:smtp}
     http-api-key: ${APP_EMAIL_HTTP_API_KEY:}
     http-api-url: ${APP_EMAIL_HTTP_API_URL:}
-    from-address: ${APP_EMAIL_FROM_ADDRESS:Crosskey <onboarding@resend.dev>}
+    from-address: ${APP_EMAIL_FROM_ADDRESS:}
   base-url: ${APP_BASE_URL:http://localhost:8080}
   google:
     client-id: ${GOOGLE_CLIENT_ID:}
@@ -65,8 +65,20 @@ app:
       max-size-bytes: 5242880        # 5 MB
       allowed-mime-types: image/jpeg,image/png,application/pdf
 
+  billing:
+    timezone: ${APP_BILLING_TZ:Africa/Addis_Ababa}
+
+
+  frontend-url: ${APP_FRONTEND_URL:http://localhost:3000}
+
 logging:
   level:
     com.crosskey: INFO
     org.springframework.security: WARN
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
 

@@ -6,11 +6,22 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
+
+import org.springframework.http.*;
+import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClientResponseException;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import java.util.Base64;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -24,9 +35,33 @@ public class EmailService {
 
     @Value("${app.base-url:http://localhost:8080}")
     private String baseUrl;
+    @Value("${app.email.method:smtp}")
+    private String emailMethod;
+
+    @Value("${app.email.http-api-key:}")
+    private String httpApiKey;
+
+    @Value("${app.email.http-api-url:https://api.resend.com/emails}")
+    private String httpApiUrl;
+
+    @Value("${app.email.from-address:Crosskey <onboarding@resend.dev>}")
+    private String httpFromAddress;
 
     @Value("${app.frontend-url:http://localhost:3000}")
     private String frontendUrl;
+
+    private final RestTemplate restTemplate = buildRestTemplate();
+
+    private static RestTemplate buildRestTemplate() {
+        SimpleClientHttpRequestFactory f = new SimpleClientHttpRequestFactory();
+        f.setConnectTimeout(10_000);
+        f.setReadTimeout(15_000);
+        return new RestTemplate(f);
+    }
+
+    private boolean useHttp() {
+        return "http".equalsIgnoreCase(emailMethod);
+    }
 
     // ─────────────────────────────────────────────
     // 1. Verification email (plain text)
@@ -170,32 +205,15 @@ public class EmailService {
     // ─────────────────────────────────────────────
     // 7. Generic email with attachment
     // ─────────────────────────────────────────────
-    @Async
-    public void sendEmailWithAttachment(String to, String subject, String body,
-                                        String attachmentName, byte[] attachmentBytes) {
-        try {
-            MimeMessage message = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
-
-            helper.setFrom(fromAddress);
-            helper.setTo(to);
-            helper.setSubject(subject);
-            helper.setText(body);
-
-            helper.addAttachment(attachmentName, new ByteArrayResource(attachmentBytes));
-
-            mailSender.send(message);
-            log.info("📧 Email with attachment '{}' sent to {}", attachmentName, to);
-
-        } catch (MessagingException e) {
-            log.error("❌ Failed to send email with attachment to {}: {}", to, e.getMessage(), e);
-        }
-    }
 
     // ─────────────────────────────────────────────
     // Internal helpers
     // ─────────────────────────────────────────────
     private void sendSimpleEmail(String to, String subject, String body) {
+        if (useHttp()) {
+            sendViaHttp(to, subject, body, null, null, null);
+            return;
+        }
         try {
             SimpleMailMessage message = new SimpleMailMessage();
             message.setFrom(fromAddress);
@@ -203,7 +221,6 @@ public class EmailService {
             message.setSubject(subject);
             message.setText(body);
             mailSender.send(message);
-
         } catch (Exception e) {
             log.error("❌ Failed to send email to {}: {}", to, e.getMessage(), e);
             throw new RuntimeException("Failed to send email", e);
@@ -211,21 +228,54 @@ public class EmailService {
     }
 
     private void sendHtmlEmail(String to, String subject, String htmlBody) {
+        if (useHttp()) {
+            sendViaHttp(to, subject, null, htmlBody, null, null);
+            return;
+        }
         try {
             MimeMessage message = mailSender.createMimeMessage();
             MimeMessageHelper helper = new MimeMessageHelper(message, false, "UTF-8");
-
             helper.setFrom(fromAddress);
             helper.setTo(to);
             helper.setSubject(subject);
-            helper.setText(htmlBody, true);   // true = HTML
-
+            helper.setText(htmlBody, true);
             mailSender.send(message);
-
         } catch (MessagingException e) {
             log.error("❌ Failed to send HTML email to {}: {}", to, e.getMessage(), e);
             throw new RuntimeException("Failed to send HTML email", e);
         }
+    }
+
+    private void sendViaHttp(String to, String subject, String text, String html,
+                             String attachmentName, byte[] attachmentBytes) {
+        Map<String, Object> payload = new HashMap<>();
+        payload.put("from", httpFromAddress);
+        payload.put("to", List.of(to));
+        payload.put("subject", subject);
+        if (html != null) payload.put("html", html);
+        else payload.put("text", text);
+
+        if (attachmentName != null && attachmentBytes != null) {
+            payload.put("attachments", List.of(Map.of(
+                    "filename", attachmentName,
+                    "content", Base64.getEncoder().encodeToString(attachmentBytes))));
+        }
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(httpApiKey);
+        headers.set(HttpHeaders.USER_AGENT, "crosskey-property-manager/1.0");
+
+        try {
+            restTemplate.postForEntity(httpApiUrl, new HttpEntity<>(payload, headers), String.class);
+        } catch (RestClientResponseException e) {
+            log.error("❌ Resend rejected email to {}: {} {}", to, e.getStatusCode(), e.getResponseBodyAsString());
+            throw new RuntimeException("Failed to send email", e);
+        } catch (Exception e) {
+            log.error("❌ Failed to send email to {}: {}", to, e.getMessage(), e);
+            throw new RuntimeException("Failed to send email", e);
+        }
+
     }
     @Async
     public void sendVerificationCodeEmail(String to, String code, int expiryMinutes) {
@@ -252,74 +302,71 @@ public class EmailService {
 
     @Async
     public void sendPasswordResetEmail(String to, String resetLink) {
-        String subject = "Reset your Crosskey password";
         String body = """
-            Hello,
+        Hello,
 
-            We received a request to reset your password.
+        We received a request to reset your password.
 
-            Click the link below to set a new password:
+        Click the link below to set a new password:
 
-            %s
+        %s
 
-            This link expires in 60 minutes.
+        This link expires in 60 minutes.
 
-            If you didn't request this, you can safely ignore this email.
+        If you didn't request this, you can safely ignore this email.
 
-            — The Crosskey Team
-            """.formatted(resetLink);
+        — The Crosskey Team
+        """.formatted(resetLink);
 
-        try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setFrom(fromAddress);
-            message.setTo(to);
-            message.setSubject(subject);
-            message.setText(body);
-            mailSender.send(message);
-
-            log.info("📧 Password reset email sent to {}", to);
-            log.info("🔗 Link: {}", resetLink);
-        } catch (Exception e) {
-            log.error("❌ Failed to send password reset email to {}: {}", to, e.getMessage(), e);
-            throw new RuntimeException("Failed to send password reset email", e);
-        }
+        sendSimpleEmail(to, "Reset your Crosskey password", body);
+        log.info("📧 Password reset email sent to {}", to);
     }
+
     @Async
     public void sendStaffInvitationEmail(String to, String recipientName,
                                          String role, String invitationToken) {
-        // NEW — points to frontend route
         String setPasswordLink = frontendUrl + "/set-password?token=" + invitationToken;
-        String subject = "You've been invited to Akeray as " + role;
-
         String body = """
-            Hi %s,
+        Hi %s,
 
-            You have been invited to join Akeray as a %s.
+        You have been invited to join Crosskey as a %s.
 
-            Click the link below to set your password and activate your account:
+        Click the link below to set your password and activate your account:
 
-            %s
+        %s
 
-            Alternatively, you can sign in with Google using this email address — your account
-            will be linked automatically.
+        Alternatively, you can sign in with Google using this email address — your account
+        will be linked automatically.
 
-            If you weren't expecting this, you can ignore this email.
+        If you weren't expecting this, you can ignore this email.
 
-            — The Crosskey Team
-            """.formatted(recipientName, role, setPasswordLink);
+        — The Crosskey Team
+        """.formatted(recipientName, role, setPasswordLink);
 
+        sendSimpleEmail(to, "You've been invited to Crosskey as " + role, body);
+        log.info("📧 Staff invitation email sent to {} (role: {})", to, role);
+    }
+
+    @Async
+    public void sendEmailWithAttachment(String to, String subject, String body,
+                                        String attachmentName, byte[] attachmentBytes) {
+        if (useHttp()) {
+            sendViaHttp(to, subject, body, null, attachmentName, attachmentBytes);
+            log.info("📧 Email with attachment '{}' sent to {}", attachmentName, to);
+            return;
+        }
         try {
-            SimpleMailMessage message = new SimpleMailMessage();
-            message.setFrom(fromAddress);
-            message.setTo(to);
-            message.setSubject(subject);
-            message.setText(body);
+            MimeMessage message = mailSender.createMimeMessage();
+            MimeMessageHelper helper = new MimeMessageHelper(message, true, "UTF-8");
+            helper.setFrom(fromAddress);
+            helper.setTo(to);
+            helper.setSubject(subject);
+            helper.setText(body);
+            helper.addAttachment(attachmentName, new ByteArrayResource(attachmentBytes));
             mailSender.send(message);
-            log.info("📧 Staff invitation email sent to {} (role: {})", to, role);
-            log.info("🔗 Set-password link: {}", setPasswordLink);
-        } catch (Exception e) {
-            log.error("❌ Failed to send invitation to {}: {}", to, e.getMessage(), e);
-            throw new RuntimeException("Failed to send invitation email", e);
+            log.info("📧 Email with attachment '{}' sent to {}", attachmentName, to);
+        } catch (MessagingException e) {
+            log.error("❌ Failed to send email with attachment to {}: {}", to, e.getMessage(), e);
         }
     }
 }
