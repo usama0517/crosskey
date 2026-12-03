@@ -8,6 +8,7 @@ import com.crosskey.propertymanager.modules.payment.entity.Payment;
 import com.crosskey.propertymanager.modules.payment.entity.Payment.PaymentStatus;
 import com.crosskey.propertymanager.modules.property.entity.Floor;
 import com.crosskey.propertymanager.modules.property.entity.Room;
+import com.crosskey.propertymanager.modules.staff.entity.AuditLog;
 import com.crosskey.propertymanager.modules.tenant.entity.Lease;
 import com.crosskey.propertymanager.repository.*;
 import com.crosskey.propertymanager.shared.exception.BadRequestException;
@@ -38,6 +39,7 @@ public class PaymentService {
     private final NotificationService notificationService;
     private final FileStorageService fileStorageService;
     private final MallAssignmentRepository mallAssignmentRepository;
+    private final AuditLogRepository auditLogRepository;
 
     // ────────────────────────────────────────────────────────
     // FR-013 — Tenant uploads receipt
@@ -97,6 +99,8 @@ public class PaymentService {
         payment.setVerifiedAt(LocalDateTime.now());
         payment = paymentRepository.save(payment);
 
+        audit(staffId, "PAYMENT_VERIFIED", payment.getId(), "PENDING", "VERIFIED");
+
         // Notify tenant
         Lease lease = leaseRepository.findById(payment.getLeaseId()).orElse(null);
         if (lease != null) {
@@ -130,6 +134,8 @@ public class PaymentService {
         payment.setVerifiedBy(staffId);
         payment.setVerifiedAt(LocalDateTime.now());
         payment = paymentRepository.save(payment);
+
+        audit(staffId, "PAYMENT_REJECTED", payment.getId(), "PENDING", "REJECTED");
 
         Lease lease = leaseRepository.findById(payment.getLeaseId()).orElse(null);
         if (lease != null) {
@@ -263,6 +269,18 @@ public class PaymentService {
                 .map(Room::getRoomNumber)
                 .map(rn -> "Room " + rn)
                 .orElse("your room");
+    }
+
+    private void audit(UUID actorId, String action, UUID targetId,
+                       String oldValue, String newValue) {
+        auditLogRepository.save(AuditLog.builder()
+                .actorId(actorId)
+                .action(action)
+                .targetType("PAYMENT")
+                .targetId(targetId)
+                .oldValue(oldValue)
+                .newValue(newValue)
+                .build());
     }
 
     private PaymentResponse toResponse(Payment p) {

@@ -9,6 +9,7 @@ import com.crosskey.propertymanager.modules.property.entity.Room;
 import com.crosskey.propertymanager.modules.staff.dto.AcknowledgeLeaveNoticeRequest;
 import com.crosskey.propertymanager.modules.staff.dto.LeaveNoticeResponse;
 import com.crosskey.propertymanager.modules.staff.dto.SubmitLeaveNoticeRequest;
+import com.crosskey.propertymanager.modules.staff.entity.AuditLog;
 import com.crosskey.propertymanager.modules.staff.entity.LeaveNotice;
 import com.crosskey.propertymanager.modules.staff.entity.MallAssignment;
 import com.crosskey.propertymanager.modules.tenant.entity.Lease;
@@ -38,6 +39,7 @@ public class LeaveNoticeService {
     private final UserRepository userRepository;
     private final MallAssignmentRepository mallAssignmentRepository;
     private final NotificationService notificationService;
+    private final AuditLogRepository auditLogRepository;
 
     // ──────────────────────────────────────────────
     // FR-020 — Tenant submits leave notice
@@ -134,6 +136,15 @@ public class LeaveNoticeService {
             room.setStatus(Room.RoomStatus.AVAILABLE);
             roomRepository.save(room);
         }
+
+        auditLogRepository.save(AuditLog.builder()
+                .actorId(staffId)
+                .action("LEAVE_NOTICE_ACKNOWLEDGED")
+                .targetType("LEASE")
+                .targetId(notice.getLeaseId())
+                .oldValue("PENDING")
+                .newValue("ACKNOWLEDGED")
+                .build());
 
         // Notify tenant
         notificationService.createNotification(

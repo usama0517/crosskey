@@ -63,7 +63,7 @@ app:
   upload:
       dir: ${APP_UPLOAD_DIR:./uploads}
       max-size-bytes: 5242880        # 5 MB
-      allowed-mime-types: image/jpeg,image/png,application/pdf
+      allowed-mime-types: image/jpeg,image/png,image/webp,application/pdf
 
   billing:
     timezone: ${APP_BILLING_TZ:Africa/Addis_Ababa}

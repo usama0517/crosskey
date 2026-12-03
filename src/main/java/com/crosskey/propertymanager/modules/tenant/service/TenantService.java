@@ -5,6 +5,7 @@ import com.crosskey.propertymanager.modules.auth.entity.User;
 import com.crosskey.propertymanager.modules.property.entity.Room.RoomStatus;
 import com.crosskey.propertymanager.modules.property.entity.Floor;
 import com.crosskey.propertymanager.modules.property.entity.Room;
+import com.crosskey.propertymanager.modules.staff.entity.AuditLog;
 import com.crosskey.propertymanager.modules.tenant.dto.*;
 import com.crosskey.propertymanager.modules.tenant.entity.Lease;
 import com.crosskey.propertymanager.repository.*;
@@ -31,6 +32,7 @@ public class TenantService {
     private final RoomRepository roomRepository;
     private final FloorRepository floorRepository;
     private final MallRepository mallRepository;
+    private final AuditLogRepository auditLogRepository;
 
     // ────────────────────────────────────────────────────────────
     // FR-009 — Search tenant by phone or name
@@ -79,7 +81,7 @@ public class TenantService {
     // FR-010 — Link tenant to room (create lease)
     // ────────────────────────────────────────────────────────────
     @Transactional
-    public LeaseResponse linkTenantToRoom(UUID mallId, LinkTenantRequest request) {
+    public LeaseResponse linkTenantToRoom(UUID mallId, UUID actorId, LinkTenantRequest request) {
         // 1. Validate room belongs to this mall
         Room room = roomRepository.findByIdAndMallId(request.getRoomId(), mallId)
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found in this mall"));
@@ -122,6 +124,13 @@ public class TenantService {
         // 7. Flip room status to OCCUPIED
         room.setStatus(RoomStatus.OCCUPIED);
         roomRepository.save(room);
+
+        String mallName = mallRepository.findById(mallId)
+                .map(Mall::getName).orElse("the property");
+        String tenantLabel = tenant.getFullName() != null
+                ? tenant.getFullName() : tenant.getEmail();
+        audit(actorId, "TENANT_LINKED", lease.getId(), null,
+                tenantLabel + " → " + mallName + " " + room.getRoomNumber());
 
         // 8. In-app notification to tenant (email/SMS in Phase 5)
         log.info("📧 [NOTIFY] Lease created for tenant={} room={} rent={}",
@@ -180,7 +189,7 @@ public class TenantService {
     // FR-011 — Terminate lease + free room
     // ────────────────────────────────────────────────────────────
     @Transactional
-    public LeaseResponse terminateLease(UUID leaseId) {
+    public LeaseResponse terminateLease(UUID leaseId, UUID actorId) {
         Lease lease = leaseRepository.findById(leaseId)
                 .orElseThrow(() -> new ResourceNotFoundException("Lease not found"));
 
@@ -197,6 +206,8 @@ public class TenantService {
                 .orElseThrow(() -> new ResourceNotFoundException("Room not found"));
         room.setStatus(RoomStatus.AVAILABLE);
         roomRepository.save(room);
+
+        audit(actorId, "LEASE_TERMINATED", lease.getId(), "ACTIVE", "TERMINATED");
 
         log.info("📧 [NOTIFY] Lease terminated for tenant={}, room={}",
                 lease.getTenantId(), room.getRoomNumber());
@@ -337,5 +348,17 @@ public class TenantService {
                 .skip((long) safePage * safeSize)
                 .limit(safeSize)
                 .toList();
+    }
+
+    private void audit(UUID actorId, String action, UUID targetId,
+                       String oldValue, String newValue) {
+        auditLogRepository.save(AuditLog.builder()
+                .actorId(actorId)
+                .action(action)
+                .targetType("LEASE")
+                .targetId(targetId)
+                .oldValue(oldValue)
+                .newValue(newValue)
+                .build());
     }
 }

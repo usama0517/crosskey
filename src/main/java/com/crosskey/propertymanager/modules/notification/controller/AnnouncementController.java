@@ -38,9 +38,12 @@ public class AnnouncementController {
     // ─── Staff or Tenant: list ───
     @GetMapping("/malls/{mallId}/announcements")
     @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication) or hasRole('TENANT')")
-    public ResponseEntity<ApiResponse<List<AnnouncementResponse>>> list(@PathVariable UUID mallId) {
+    public ResponseEntity<ApiResponse<List<AnnouncementResponse>>> list(
+            Authentication auth,
+            @PathVariable UUID mallId) {
+        UUID viewerId = (UUID) auth.getPrincipal();
         return ResponseEntity.ok(ApiResponse.success("Announcements",
-                announcementService.listForMall(mallId)));
+                announcementService.listForMall(mallId, viewerId)));
     }
 
     // ─── Staff: delete ───

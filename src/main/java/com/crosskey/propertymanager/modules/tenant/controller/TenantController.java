@@ -42,9 +42,11 @@ public class TenantController {
     @PostMapping("/malls/{mallId}/tenants/link")
     @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
     public ResponseEntity<ApiResponse<LeaseResponse>> linkTenant(
+            Authentication auth,
             @PathVariable UUID mallId,
             @Valid @RequestBody LinkTenantRequest request) {
-        LeaseResponse lease = tenantService.linkTenantToRoom(mallId, request);
+        LeaseResponse lease = tenantService.linkTenantToRoom(
+                mallId, currentUserId(auth), request);
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Tenant linked successfully", lease));
     }
@@ -81,9 +83,10 @@ public class TenantController {
     @PostMapping("/malls/{mallId}/leases/{leaseId}/terminate")
     @PreAuthorize("@mallSecurity.isMallStaff(#mallId, authentication)")
     public ResponseEntity<ApiResponse<LeaseResponse>> terminateLease(
+            Authentication auth,
             @PathVariable UUID mallId,
             @PathVariable UUID leaseId) {
-        LeaseResponse lease = tenantService.terminateLease(leaseId);
+        LeaseResponse lease = tenantService.terminateLease(leaseId, currentUserId(auth));
         return ResponseEntity.ok(ApiResponse.success("Lease terminated", lease));
     }
 
