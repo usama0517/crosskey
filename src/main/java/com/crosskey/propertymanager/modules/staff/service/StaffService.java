@@ -20,7 +20,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
@@ -118,6 +120,37 @@ public class StaffService {
     public List<StaffResponse> listStaff(UUID ownerId) {
         List<User> staff = userRepository.findByOwnerId(ownerId);
         return staff.stream().map(this::toResponse).toList();
+    }
+
+    // ──────────────────────────────────────────────
+    // Manager directory: receptionists in the manager's malls
+    // ──────────────────────────────────────────────
+    @Transactional(readOnly = true)
+    public List<StaffResponse> listReceptionistsForManager(UUID managerId) {
+        User manager = userRepository.findById(managerId)
+                .orElseThrow(() -> new ResourceNotFoundException("Manager not found"));
+
+        if (manager.getOwnerId() == null) {
+            return List.of();
+        }
+
+        Set<UUID> managedMallIds = mallAssignmentRepository.findByUserId(managerId)
+                .stream()
+                .map(MallAssignment::getMallId)
+                .collect(Collectors.toSet());
+
+        if (managedMallIds.isEmpty()) {
+            return List.of();
+        }
+
+        return userRepository.findByOwnerId(manager.getOwnerId())
+                .stream()
+                .filter(user -> user.getRole() == Role.RECEPTIONIST)
+                .filter(user -> mallAssignmentRepository.findByUserId(user.getId())
+                        .stream()
+                        .anyMatch(assignment -> managedMallIds.contains(assignment.getMallId())))
+                .map(this::toResponse)
+                .toList();
     }
 
     // ──────────────────────────────────────────────

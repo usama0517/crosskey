@@ -32,11 +32,22 @@ public class Announcement {
     @Column(nullable = false, length = 2000)
     private String body;
 
+    @Enumerated(EnumType.STRING)
+    @Column(length = 20)
+    private Category category;
+
+    @Column(name = "recipient_id")
+    private UUID recipientId;
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
         createdAt = LocalDateTime.now();
+    }
+
+    public enum Category {
+        GENERAL, PERSONAL
     }
 }

@@ -14,6 +14,9 @@ public class AnnouncementResponse {
     private String mallName;
     private UUID senderId;
     private String senderName;
+    private String category;
+    private UUID recipientId;
+    private String recipientName;
     private String title;
     private String body;
     private LocalDateTime createdAt;

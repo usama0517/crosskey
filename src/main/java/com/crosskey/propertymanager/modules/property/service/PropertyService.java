@@ -6,6 +6,7 @@ import com.crosskey.propertymanager.modules.property.entity.Floor;
 import com.crosskey.propertymanager.modules.property.entity.Mall;
 import com.crosskey.propertymanager.modules.property.entity.Room;
 import com.crosskey.propertymanager.modules.property.entity.Room.RoomStatus;
+import com.crosskey.propertymanager.modules.staff.entity.AuditLog;
 import com.crosskey.propertymanager.modules.tenant.entity.Lease;
 import com.crosskey.propertymanager.repository.*;
 import com.crosskey.propertymanager.shared.exception.BadRequestException;
@@ -32,6 +33,7 @@ public class PropertyService {
     private final LeaseRepository leaseRepository;
     private final MallAssignmentRepository mallAssignmentRepository;
     private final PaymentRepository paymentRepository;
+    private final AuditLogRepository auditLogRepository;
 
     // ==================== MALL OPERATIONS ====================
 
@@ -61,6 +63,7 @@ public class PropertyService {
             log.info("Auto-created {} floors for mall: {}", request.getNumberOfFloors(), mall.getId());
         }
 
+        audit(ownerId, "MALL_CREATED", mall.getId(), null, mall.getName());
         log.info("Mall created: {} by owner: {}", mall.getId(), ownerId);
         return mapToMallResponse(mall);
     }
@@ -100,6 +103,7 @@ public class PropertyService {
         if (request.getLatitude() != null) mall.setLatitude(request.getLatitude());
 
         mall = mallRepository.save(mall);
+        audit(userId, "MALL_UPDATED", mall.getId(), null, mall.getName());
         return mapToMallResponse(mall);
     }
 
@@ -126,7 +130,9 @@ public class PropertyService {
             throw new BadRequestException("Cannot delete mall with active leases. Terminate all leases first.");
         }
 
+        String mallName = mall.getName();
         mallRepository.delete(mall);
+        audit(userId, "MALL_DELETED", mallId, mallName, null);
         log.info("Mall deleted: {}", mallId);
     }
 
@@ -351,6 +357,18 @@ public class PropertyService {
             throw new BadRequestException("Cannot edit an occupied room");
         }
 
+        if (request.getStatus() != null) {
+            if (request.getStatus() == RoomStatus.OCCUPIED) {
+                throw new BadRequestException(
+                        "Occupied is lease-driven and cannot be set manually");
+            }
+            if (request.getStatus() == RoomStatus.MAINTENANCE
+                    && leaseRepository.existsByRoomIdAndIsActiveTrue(room.getId())) {
+                throw new BadRequestException("A leased room cannot be set to maintenance");
+            }
+            room.setStatus(request.getStatus());
+        }
+
         room.setRoomNumber(request.getRoomNumber());
         room.setAreaSqm(request.getAreaSqm());
 
@@ -484,6 +502,18 @@ public class PropertyService {
                 .createdAt(floor.getCreatedAt())
                 .rooms(rooms.stream().map(this::mapToRoomResponse).collect(Collectors.toList()))
                 .build();
+    }
+
+    private void audit(UUID actorId, String action, UUID targetId,
+                       String oldValue, String newValue) {
+        auditLogRepository.save(AuditLog.builder()
+                .actorId(actorId)
+                .action(action)
+                .targetType("MALL")
+                .targetId(targetId)
+                .oldValue(oldValue)
+                .newValue(newValue)
+                .build());
     }
 
     private RoomResponse mapToRoomResponse(Room room) {

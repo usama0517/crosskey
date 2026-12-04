@@ -25,7 +25,7 @@ public class FileStorageService {
     @Value("${app.upload.max-size-bytes:5242880}")
     private long maxSizeBytes;
 
-    @Value("${app.upload.allowed-mime-types:image/jpeg,image/png,application/pdf}")
+    @Value("${app.upload.allowed-mime-types:image/jpeg,image/png,image/webp,application/pdf}")
     private String allowedMimeTypesRaw;
 
     private List<String> allowedMimeTypes() {
@@ -54,7 +54,7 @@ public class FileStorageService {
         int dot = original.lastIndexOf('.');
         if (dot >= 0 && dot < original.length() - 1) {
             ext = original.substring(dot).toLowerCase();
-            if (!ext.matches("\\.(jpg|jpeg|png|pdf)")) {
+            if (!ext.matches("\\.(jpg|jpeg|png|webp|pdf)")) {
                 throw new BadRequestException("Invalid file extension");
             }
         }

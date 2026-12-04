@@ -1,6 +1,7 @@
 package com.crosskey.propertymanager.modules.property.dto;
 
 
+import com.crosskey.propertymanager.modules.property.entity.Room;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -15,7 +16,11 @@ public class RoomRequest {
     @Positive(message = "Area must be positive")
     private Double areaSqm;
 
-
+    /**
+     * Optional on update: AVAILABLE or MAINTENANCE. OCCUPIED is lease-driven and
+     * is rejected by the service.
+     */
+    private Room.RoomStatus status;
 
     private Double basePrice; // Optional - if provided, overrides calculation
 }

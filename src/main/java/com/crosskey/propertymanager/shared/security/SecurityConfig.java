@@ -51,6 +51,8 @@ public class SecurityConfig {
                         .requestMatchers("/swagger-ui.html").permitAll()
                         .requestMatchers("/api/public/wake-up").permitAll()
                         .requestMatchers("/api/auth/resend-verification").permitAll()
+                        // Receipt images are rendered by <img> tags, which cannot send the JWT.
+                        .requestMatchers("/uploads/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
